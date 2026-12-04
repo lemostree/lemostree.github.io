@@ -293,9 +293,9 @@
             flex-direction: column;
             gap: 6px;
             min-width: 305px;
-            background: rgba(26, 34, 40, 0.92);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            background: rgba(26, 34, 40, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(234, 224, 200, 0.22);
             border-radius: 20px;
             padding: 12px;
@@ -352,7 +352,6 @@
                 background 0.25s ease,
                 border-color 0.25s ease,
                 transform 0.25s var(--ease-out-expo),
-                box-shadow 0.25s ease,
                 opacity 0.25s ease;
         }
 
@@ -368,7 +367,6 @@
             background: rgba(234, 224, 200, 0.12);
             border-color: rgba(234, 224, 200, 0.28);
             transform: translateX(4px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
         }
 
         .music-option-left {
@@ -455,18 +453,20 @@
             width: 2.5px;
             border-radius: 2px;
             background: var(--bg-color);
-            height: 4px;
-            transition: height 0.2s ease;
+            height: 14px;
+            transform: scaleY(0.28);
+            transform-origin: bottom;
+            transition: transform 0.2s ease;
         }
 
-        .music-option:hover .eq-bars span:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
-        .music-option:hover .eq-bars span:nth-child(2) { animation: eqBounce 0.42s ease-in-out 0.12s infinite alternate; }
-        .music-option:hover .eq-bars span:nth-child(3) { animation: eqBounce 0.62s ease-in-out 0.22s infinite alternate; }
-        .music-option:hover .eq-bars span:nth-child(4) { animation: eqBounce 0.48s ease-in-out 0.07s infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(1) { animation: eqScale 0.55s ease-in-out infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(2) { animation: eqScale 0.42s ease-in-out 0.12s infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(3) { animation: eqScale 0.62s ease-in-out 0.22s infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(4) { animation: eqScale 0.48s ease-in-out 0.07s infinite alternate; }
 
-        @keyframes eqBounce {
-            0% { height: 3px; background: #EAE0C8; }
-            100% { height: 14px; background: #ff6b78; }
+        @keyframes eqScale {
+            0% { transform: scaleY(0.22); background: #EAE0C8; }
+            100% { transform: scaleY(1); background: #ff6b78; }
         }
 
         .music-option .badge {
@@ -496,7 +496,7 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
-            transition: all 0.32s var(--ease-spring);
+            transition: transform 0.32s var(--ease-spring), background-color 0.25s ease, color 0.25s ease;
         }
 
         .music-fab::before,
@@ -507,11 +507,17 @@
             border-radius: 50%;
             border: 1px solid rgba(234, 224, 200, 0.45);
             pointer-events: none;
+            will-change: transform, opacity;
             animation: sonicPulse 2.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
         }
 
         .music-fab::after {
             animation-delay: 1.4s;
+        }
+
+        body.modal-open .music-fab::before,
+        body.modal-open .music-fab::after {
+            animation-play-state: paused;
         }
 
         @keyframes sonicPulse {
@@ -525,7 +531,6 @@
             color: var(--text-main);
             border-color: #fff;
             transform: scale(1.1) rotate(-8deg);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
         }
 
         .music-fab svg {
@@ -537,20 +542,19 @@
         }
 
         /* -------------------------------------
-           POP-UP MODAL & SINEMATIK KAMERA 3D
+           POP-UP MODAL & SINEMATIK KAMERA 3D (ULTRA SMOOTH GPU)
            ------------------------------------- */
         .popup-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(7, 9, 12, 0.88);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            /* Tanpa backdrop-filter berat agar GPU fokus 100% ke animasi 3D */
+            background: radial-gradient(circle at 50% 50%, rgba(12, 15, 20, 0.93) 0%, rgba(5, 7, 10, 0.97) 100%);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             padding: 20px;
-            animation: fadeInModal 0.35s var(--ease-out-expo);
+            animation: fadeInModal 0.28s var(--ease-out-expo);
         }
 
         .popup-overlay.show {
@@ -558,13 +562,13 @@
         }
 
         @keyframes fadeInModal {
-            from { opacity: 0; transform: scale(0.94); }
-            to { opacity: 1; transform: scale(1); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .popup-box {
             --cue-accent: #ff4757;
-            --cue-glow: rgba(255, 71, 87, 0.25);
+            --cue-glow: rgba(255, 71, 87, 0.24);
             position: relative;
             width: 100%;
             max-width: 960px;
@@ -573,56 +577,26 @@
             border: 1px solid rgba(234, 224, 200, 0.2);
             border-radius: 22px;
             overflow: hidden;
-            box-shadow:
-                0 35px 100px rgba(0, 0, 0, 0.95),
-                0 0 65px var(--cue-glow);
+            box-shadow: 0 28px 75px rgba(0, 0, 0, 0.9);
             font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
             color: #e6edf3;
             text-align: left;
-            transition: box-shadow 0.5s ease, border-color 0.5s ease;
+            contain: layout paint;
         }
 
-        /* Efek Beat Drop + Chromatic Aberration */
-        @keyframes beatImpact {
-            0% {
-                transform: translate3d(0, 0, 0) scale(1);
-                filter: drop-shadow(0 0 0 transparent);
-            }
-            18% {
-                transform: translate3d(-4px, 3px, 0) scale(1.012);
-                filter: contrast(112%) brightness(1.08);
-            }
-            38% {
-                transform: translate3d(4px, -3px, 0) scale(1.006);
-            }
-            62% {
-                transform: translate3d(-2px, 1px, 0) scale(1.002);
-            }
-            100% {
-                transform: translate3d(0, 0, 0) scale(1);
-                filter: none;
-            }
-        }
-
-        .popup-box.shake {
-            animation: beatImpact 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* Perspektif Grid 3D + Scanline Halus */
+        /* Grid Latar Statis Ringan */
         .bg-grid {
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
             background-size: 40px 40px;
-            mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.95) 20%, transparent 85%);
-            -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.95) 20%, transparent 85%);
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Canvas Partikel, Sparks & Shockwave */
+        /* Canvas Ringan DPR-1 */
         #fxCanvas {
             position: absolute;
             inset: 0;
@@ -634,16 +608,17 @@
 
         .ambient-glow {
             position: absolute;
-            width: 480px;
-            height: 480px;
+            width: 460px;
+            height: 460px;
             border-radius: 50%;
-            background: radial-gradient(circle, var(--cue-glow) 0%, transparent 70%);
+            background: radial-gradient(circle, var(--cue-glow) 0%, transparent 68%);
             top: 48%;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate3d(-50%, -50%, 0);
             pointer-events: none;
             z-index: 2;
-            transition: transform 0.35s var(--ease-out-expo), background 0.55s ease;
+            will-change: transform;
+            transition: transform 0.32s var(--ease-out-expo);
         }
 
         /* Header Bar ala Modern IDE + Quick Track Switcher */
@@ -705,7 +680,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.22s ease;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
         .track-tab:hover {
@@ -715,7 +690,6 @@
         .track-tab.active {
             background: rgba(255, 255, 255, 0.12);
             color: #fff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
         }
 
         .track-tab .rec-dot {
@@ -723,7 +697,7 @@
             height: 7px;
             border-radius: 50%;
             background: var(--cue-accent);
-            box-shadow: 0 0 10px var(--cue-accent);
+            box-shadow: 0 0 8px var(--cue-accent);
             display: none;
             animation: pulseRec 1.4s infinite;
         }
@@ -734,7 +708,7 @@
 
         @keyframes pulseRec {
             0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0.5; }
         }
 
         .popup-close {
@@ -749,7 +723,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.25s var(--ease-out-expo);
+            transition: transform 0.22s var(--ease-out-expo), background-color 0.2s ease, color 0.2s ease;
         }
 
         .popup-close:hover {
@@ -792,7 +766,7 @@
             align-items: center;
             position: relative;
             z-index: 8;
-            box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.92);
+            box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.9);
         }
 
         .camera-rig {
@@ -807,7 +781,7 @@
             transform-style: preserve-3d;
         }
 
-        /* Depth-of-Field Baris Kode (Tanpa Bar Kotak agar Menyatu dengan Background) */
+        /* Baris Kode (Murni Opacity tanpa filter:blur agar 3D 60fps mulus) */
         .code-line {
             display: flex;
             align-items: center;
@@ -818,27 +792,19 @@
             position: relative;
             padding: 0 14px;
             background: transparent;
-            transition:
-                opacity 0.45s ease,
-                filter 0.45s ease,
-                transform 0.45s var(--ease-out-expo);
+            transition: opacity 0.4s ease;
         }
 
         .code-line.past-line {
-            opacity: 0.5;
-            filter: blur(0.45px);
+            opacity: 0.46;
         }
 
         .code-line.active-line {
             opacity: 1;
-            filter: none;
-            background: transparent;
         }
 
-        /* Saat Zoom-Out Akhir: Semua baris tajam sempurna & bersinar halus */
         .editor-container.finale-reveal .code-line {
             opacity: 1 !important;
-            filter: none !important;
         }
 
         .line-num {
@@ -848,12 +814,12 @@
             font-size: 0.84rem;
             text-align: right;
             padding-right: 20px;
-            transition: color 0.3s ease, text-shadow 0.3s ease;
+            transition: color 0.25s ease;
         }
 
         .code-line.active-line .line-num {
             color: var(--cue-accent);
-            text-shadow: 0 0 10px var(--cue-accent);
+            text-shadow: 0 0 8px var(--cue-accent);
             font-weight: 700;
         }
 
@@ -862,87 +828,79 @@
             position: relative;
         }
 
-        /* Animasi Kemunculan Karakter 3D Flip + Neon Flash */
-        @keyframes charFlipPop {
+        /* Karakter Pre-Laid Out: Nol Layout Reflow saat Diketik! */
+        .char-token {
+            white-space: pre;
+            display: inline-block;
+            opacity: 0;
+        }
+
+        .char-token.shown {
+            opacity: 1;
+        }
+
+        /* Animasi Karakter Murni GPU (Transform + Opacity saja) */
+        @keyframes charPopSmooth {
             0% {
                 opacity: 0;
-                transform: perspective(300px) rotateX(-55deg) translateY(7px) scale(1.22);
-                filter: brightness(2.2) blur(1px);
-            }
-            60% {
-                opacity: 1;
-                transform: perspective(300px) rotateX(8deg) translateY(-1px) scale(1.03);
-                filter: brightness(1.35);
+                transform: translate3d(0, 5px, 0) scale(1.14);
             }
             100% {
                 opacity: 1;
-                transform: perspective(300px) rotateX(0deg) translateY(0) scale(1);
-                filter: brightness(1);
+                transform: translate3d(0, 0, 0) scale(1);
             }
         }
 
-        .char-token {
-            white-space: pre;
+        .char-token.shown.char-anim {
+            animation: charPopSmooth 0.16s var(--ease-out-expo) both;
         }
 
-        .char-anim {
-            animation: charFlipPop 0.2s var(--ease-out-expo) forwards;
-        }
-
-        /* Syntax Highlighting + Rich Neon Glow */
-        .kw { color: #ff4757; font-weight: 700; text-shadow: 0 0 14px rgba(255, 71, 87, 0.55); }
-        .str { color: #ffa502; text-shadow: 0 0 14px rgba(255, 165, 2, 0.5); }
-        .toxin { color: #00f5d4; font-weight: 600; text-shadow: 0 0 18px rgba(0, 245, 212, 0.65); }
-        .med { color: #70a1ff; font-weight: 600; text-shadow: 0 0 16px rgba(112, 161, 255, 0.6); }
-        .fn { color: #ff5252; font-weight: 600; text-shadow: 0 0 14px rgba(255, 82, 82, 0.55); }
-        .fn-alt { color: #ffbe76; text-shadow: 0 0 12px rgba(255, 190, 118, 0.45); }
-        .prop { color: #70a1ff; text-shadow: 0 0 14px rgba(112, 161, 255, 0.5); }
+        /* Syntax Highlighting (Single-layer Glow Ringan) */
+        .kw { color: #ff4757; font-weight: 700; text-shadow: 0 0 10px rgba(255, 71, 87, 0.45); }
+        .str { color: #ffa502; text-shadow: 0 0 10px rgba(255, 165, 2, 0.4); }
+        .toxin { color: #00f5d4; font-weight: 600; text-shadow: 0 0 12px rgba(0, 245, 212, 0.5); }
+        .med { color: #70a1ff; font-weight: 600; text-shadow: 0 0 12px rgba(112, 161, 255, 0.5); }
+        .fn { color: #ff5252; font-weight: 600; text-shadow: 0 0 10px rgba(255, 82, 82, 0.45); }
+        .fn-alt { color: #ffbe76; text-shadow: 0 0 9px rgba(255, 190, 118, 0.38); }
+        .prop { color: #70a1ff; text-shadow: 0 0 10px rgba(112, 161, 255, 0.42); }
         .prop-alt { color: #ffbe76; }
-        .comment { color: #838ea0; font-style: italic; text-shadow: 0 0 10px rgba(131, 142, 160, 0.25); }
+        .comment { color: #838ea0; font-style: italic; }
         .op { color: #f1f2f6; }
 
-        /* Efek Kata Spesial: Glitch, Shatter, Bloom, Mirror */
+        /* Efek Kata Spesial Murni Transform (Tanpa Filter Berat) */
         @keyframes textGlitch {
-            0% { transform: translate(0); text-shadow: -3px 0 #ff2222, 3px 0 #00f5d4; }
-            20% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: 3px 0 #ff2222, -3px 0 #00f5d4; }
-            45% { transform: translate(3px, -1px) skewX(5deg); text-shadow: -2px 0 #00f5d4, 2px 0 #ff2222; }
-            75% { transform: translate(-1px, -1px); }
-            100% { transform: translate(0); }
+            0%   { opacity: 0; transform: translate3d(-3px, 1px, 0) skewX(-6deg); }
+            30%  { opacity: 1; transform: translate3d(3px, -1px, 0) skewX(5deg); }
+            65%  { transform: translate3d(-1.5px, 0, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
-        .glitch-word {
-            animation: charFlipPop 0.18s ease-out forwards, textGlitch 0.42s ease-in-out 2;
+        .char-token.shown.glitch-word {
+            animation: textGlitch 0.34s ease-out both;
         }
 
         @keyframes wordShatter {
-            0% { opacity: 0; transform: scale(1.35) skewX(-14deg); filter: brightness(2.5); }
-            35% { opacity: 1; transform: translate(-2px, 2px) rotate(-3deg); text-shadow: -3px 0 #ff003c, 3px 0 #ffa502; }
-            70% { transform: translate(2px, -1px) rotate(1.5deg); }
-            100% { transform: translate(0, 0) rotate(0); }
+            0%   { opacity: 0; transform: scale(1.26) skewX(-12deg); }
+            40%  { opacity: 1; transform: translate3d(-2px, 1.5px, 0) rotate(-2deg); }
+            75%  { transform: translate3d(1.5px, -1px, 0) rotate(1deg); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
         }
 
-        .word-shatter {
-            animation: wordShatter 0.45s var(--ease-out-expo) forwards;
+        .char-token.shown.word-shatter {
+            animation: wordShatter 0.36s var(--ease-out-expo) both;
         }
 
-        @keyframes warmBloom {
-            0%, 100% { filter: brightness(1) drop-shadow(0 0 6px rgba(255, 165, 2, 0.35)); }
-            50% { filter: brightness(1.22) drop-shadow(0 0 16px rgba(255, 107, 120, 0.75)); }
+        .char-token.shown.word-bloom {
+            animation: charPopSmooth 0.22s var(--ease-out-expo) both;
         }
 
-        .word-bloom {
-            animation: charFlipPop 0.25s var(--ease-out-expo) forwards, warmBloom 2.4s ease-in-out infinite;
-        }
-
-        /* Pantulan Cermin Berkilau di bawah kata "mirror" */
+        /* Pantulan Cermin Ringan di bawah kata "mirror" */
         .mirror-reflection {
             position: relative;
-            animation: charFlipPop 0.28s var(--ease-out-expo) forwards;
         }
 
-        @keyframes mirrorRipple {
-            0%, 100% { transform: scaleY(-1) skewX(0deg); opacity: 0.55; }
-            50% { transform: scaleY(-1.05) skewX(4deg); opacity: 0.8; }
+        .char-token.shown.mirror-reflection {
+            animation: charPopSmooth 0.24s var(--ease-out-expo) both;
         }
 
         .mirror-reflection::after {
@@ -951,30 +909,27 @@
             left: 0;
             top: 94%;
             transform: scaleY(-1);
-            color: rgba(112, 161, 255, 0.55);
-            text-shadow: 0 0 12px rgba(112, 161, 255, 0.55);
-            border-top: 1px solid rgba(112, 161, 255, 0.4);
+            color: rgba(112, 161, 255, 0.45);
+            border-top: 1px solid rgba(112, 161, 255, 0.35);
             pointer-events: none;
-            animation: mirrorRipple 2.6s ease-in-out infinite;
-            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
-            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
         }
 
-        /* Kursor Laser Dinamis Mengikuti Mood Lagu */
+        /* Kursor Laser Absolut (Bergerak dengan GPU translate3d tanpa geser DOM!) */
         .cursor {
-            display: inline-block;
+            position: absolute;
+            left: 0;
+            top: 0;
             width: 11px;
             height: 25px;
             background-color: var(--cue-accent);
-            box-shadow:
-                0 0 12px var(--cue-accent),
-                0 0 26px var(--cue-accent),
-                0 0 44px rgba(255, 255, 255, 0.35);
-            vertical-align: middle;
-            margin-left: 3px;
+            box-shadow: 0 0 12px var(--cue-accent), 0 0 24px var(--cue-accent);
             border-radius: 2px;
+            pointer-events: none;
+            will-change: transform, opacity;
             animation: blinkCursor 0.72s infinite;
-            transition: background-color 0.35s ease, box-shadow 0.35s ease;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         @keyframes blinkCursor {
@@ -982,16 +937,16 @@
             53%, 100% { opacity: 0.2; }
         }
 
-        /* Holographic 3D Echo Trails */
+        /* 3D Echo Trails Ringan */
         .echo-ghost {
             position: absolute;
             left: 0;
             top: 0;
-            color: rgba(255, 255, 255, 0.24);
-            text-shadow: 0 0 12px var(--cue-accent);
+            color: rgba(255, 255, 255, 0.22);
             pointer-events: none;
             white-space: pre;
-            transition: opacity 0.9s ease, transform 0.95s var(--ease-out-expo);
+            will-change: transform, opacity;
+            transition: opacity 0.85s ease, transform 0.85s var(--ease-out-expo);
         }
 
         /* -------------------------------------
@@ -1303,7 +1258,7 @@
                     tokens: [
                         { text: 'if', cls: 'kw' },
                         { text: ' (', cls: 'op' },
-                        { text: '"I love you"', cls: 'str word-bloom', isWholeWord: true }
+                        { text: '"I love you"', cls: 'str word-bloom' }
                     ]
                 },
                 {
@@ -1379,7 +1334,7 @@
                     accentHex: '#ffa502', glowColor: 'rgba(255, 165, 2, 0.26)', ring: true,
                     finalZoomOut: true,
                     tokens: [
-                        { text: '"anymore"', cls: 'str word-bloom', isWholeWord: true },
+                        { text: '"anymore"', cls: 'str word-bloom'},
                         { text: ');', cls: 'op' }
                     ]
                 }
@@ -1478,9 +1433,9 @@
                     finalZoomOut: true,
                     tokens: [
                         { text: 'it.', cls: 'op' },
-                        { text: 'neverBe', cls: 'kw glitch-word', isWholeWord: true },
+                        { text: 'neverBe', cls: 'kw glitch-word' },
                         { text: '(', cls: 'op' },
-                        { text: '"the cure"', cls: 'str word-bloom', isWholeWord: true },
+                        { text: '"the cure"', cls: 'str word-bloom'},
                         { text: ');', cls: 'op' }
                     ]
                 }
@@ -1497,17 +1452,22 @@
     const ambientGlow = document.getElementById('ambientGlow');
     const audioNotice = document.getElementById('audioNotice');
     const fxCanvas = document.getElementById('fxCanvas');
-    const ctx = fxCanvas.getContext('2d');
+    const ctx = fxCanvas.getContext('2d', { alpha: true, desynchronized: true });
 
-    // --- STATE ENGINE ---
+    // --- STATE ENGINE (ZERO REFLOW DURING PLAYBACK) ---
     let currentTrackKey = 'idontwanabeyoueneymore';
     let currentSong = musicCatalog.idontwanabeyoueneymore;
+    let lineRows = [];
+    let lineStartPos = [];
     let timelineChars = [];
     let timelineCues = [];
+    let nextCharIdx = 0;
     let activeCueIndex = -1;
+    let activeHighlightLine = -1;
     let isFinalZoomOut = false;
     let isPopupOpen = false;
     let rafId = null;
+    let lastFrameTime = 0;
 
     // Fallback clock ketika file audio lokal belum ada
     let isFallbackMode = false;
@@ -1515,25 +1475,24 @@
     let fallbackStartTime = 0;
     let fallbackPausedElapsed = 0;
 
-    // Kamera 3D + Mouse Parallax + Keystroke Recoil
+    // Kamera 3D + Mouse Parallax
     let cursorEl = null;
+    let editorCenterX = 0;
+    let editorCenterY = 0;
+    let cursorHalfH = 12.5;
     let camCurrent = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
     let camTarget  = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
-    let camRecoil = 0;
     let mouseTilt = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    let popupBounds = null;
 
-    // Canvas FX: Partikel Ambient, Sparks Ketikan, & Shockwave
+    // Canvas FX Ringan (DPR = 1, RGB di-cache)
     let canvasW = 960;
     let canvasH = 580;
-    let currentAccentHex = '#ff4757';
-    let beatEnergy = 0;
+    let currentRgb = { r: 255, g: 71, b: 87 };
     let ambientParticles = [];
-    let sparks = [];
-    let shockwaves = [];
 
     function hexToRgb(hex) {
-        const clean = hex.replace('#', '');
-        const num = parseInt(clean, 16);
+        const num = parseInt(hex.slice(1), 16);
         return {
             r: (num >> 16) & 255,
             g: (num >> 8) & 255,
@@ -1542,28 +1501,66 @@
     }
 
     function resizeFxCanvas() {
-        const rect = popupBox.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvasW = rect.width;
-        canvasH = rect.height;
-        fxCanvas.width = canvasW * dpr;
-        fxCanvas.height = canvasH * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        popupBounds = popupBox.getBoundingClientRect();
+        if (!popupBounds.width || !popupBounds.height) return;
+        canvasW = popupBounds.width;
+        canvasH = popupBounds.height;
+        // Render di DPR 1 agar fill-rate GPU 4x lebih ringan namun tetap lembut
+        fxCanvas.width = canvasW;
+        fxCanvas.height = canvasH;
+    }
+
+    // Ukur seluruh koordinat huruf SEKALI SAJA sebelum animasi jalan (0% layout thrashing saat lagu berputar!)
+    function measureLayoutMetrics() {
+        if (!isPopupOpen || !cursorEl) return;
+        editorCenterX = editor.offsetWidth * 0.5;
+        editorCenterY = editor.offsetHeight * 0.5;
+        cursorHalfH = (cursorEl.offsetHeight || 25) * 0.5;
+
+        for (let i = 0; i < lineRows.length; i++) {
+            const row = lineRows[i];
+            const contentSpan = row.children[1];
+            lineStartPos[i] = {
+                x: row.offsetLeft + contentSpan.offsetLeft + 2,
+                y: row.offsetTop + row.offsetHeight * 0.5
+            };
+        }
+
+        for (let i = 0; i < timelineChars.length; i++) {
+            const ch = timelineChars[i];
+            const el = ch.el;
+            const contentSpan = el.parentElement;
+            const row = lineRows[ch.lineIdx];
+            ch.endX = row.offsetLeft + contentSpan.offsetLeft + el.offsetLeft + el.offsetWidth + 3;
+            ch.midY = row.offsetTop + contentSpan.offsetTop + el.offsetTop + el.offsetHeight * 0.5;
+        }
     }
 
     window.addEventListener('resize', () => {
-        if (isPopupOpen) resizeFxCanvas();
+        if (isPopupOpen) {
+            resizeFxCanvas();
+            measureLayoutMetrics();
+        }
     });
 
-    // Mouse Parallax Halus di atas Modal 3D
-    popupBox.addEventListener('mousemove', (e) => {
-        const rect = popupBox.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        mouseTilt.targetY = nx * 4.2;
-        mouseTilt.targetX = -ny * 3.2;
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            if (isPopupOpen) measureLayoutMetrics();
+        });
+    }
+
+    // Mouse Parallax Tanpa getBoundingClientRect() berulang
+    popupBox.addEventListener('mouseenter', () => {
+        popupBounds = popupBox.getBoundingClientRect();
     });
+
+    popupBox.addEventListener('mousemove', (e) => {
+        if (!popupBounds) return;
+        const nx = ((e.clientX - popupBounds.left) / popupBounds.width - 0.5) * 2;
+        const ny = ((e.clientY - popupBounds.top) / popupBounds.height - 0.5) * 2;
+        mouseTilt.targetY = nx * 3.8;
+        mouseTilt.targetX = -ny * 2.8;
+    }, { passive: true });
 
     popupBox.addEventListener('mouseleave', () => {
         mouseTilt.targetX = 0;
@@ -1571,48 +1568,15 @@
     });
 
     function initAmbientParticles() {
-        ambientParticles = Array.from({ length: 34 }, () => ({
+        ambientParticles = Array.from({ length: 18 }, () => ({
             x: Math.random() * canvasW,
             y: Math.random() * canvasH,
-            r: Math.random() * 2.1 + 0.6,
-            vy: -(Math.random() * 0.35 + 0.12),
-            vx: (Math.random() - 0.5) * 0.24,
-            alpha: Math.random() * 0.45 + 0.12,
+            r: Math.random() * 1.9 + 0.7,
+            vy: -(Math.random() * 0.32 + 0.12),
+            vx: (Math.random() - 0.5) * 0.2,
+            alpha: Math.random() * 0.4 + 0.12,
             phase: Math.random() * Math.PI * 2
         }));
-        sparks = [];
-        shockwaves = [];
-    }
-
-    function spawnKeystrokeSparks(hex) {
-        const cx = canvasW * 0.5 + (Math.random() - 0.5) * 30;
-        const cy = canvasH * 0.5 + (Math.random() - 0.5) * 16;
-        for (let i = 0; i < 4; i++) {
-            const angle = Math.random() * Math.PI * 2;
-            const speed = Math.random() * 2.6 + 0.9;
-            sparks.push({
-                x: cx,
-                y: cy,
-                vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - 0.6,
-                life: 1,
-                decay: Math.random() * 0.035 + 0.028,
-                size: Math.random() * 2.2 + 1.1,
-                hex
-            });
-        }
-    }
-
-    function spawnShockwave(hex, strong) {
-        shockwaves.push({
-            x: canvasW * 0.5,
-            y: canvasH * 0.5,
-            r: 24,
-            maxR: strong ? Math.max(canvasW, canvasH) * 0.62 : 260,
-            alpha: strong ? 0.55 : 0.32,
-            lineWidth: strong ? 2.5 : 1.5,
-            hex
-        });
     }
 
     function getCurrentElapsed(now) {
@@ -1628,30 +1592,36 @@
         return isFallbackMode ? !isFallbackPaused : !audio.paused;
     }
 
-    // Hitung target posisi kamera dengan offsetLeft/offsetTop (0% reflow 3D!)
-    function refreshCameraTargetFromCursor() {
-        if (!cursorEl || isFinalZoomOut || !cursorEl.parentElement) return;
-        const lineRow = cursorEl.closest('.code-line');
-        const contentSpan = cursorEl.parentElement;
-        if (!lineRow || !contentSpan) return;
-
-        const cursorX = lineRow.offsetLeft + contentSpan.offsetLeft + cursorEl.offsetLeft;
-        const cursorY = lineRow.offsetTop + contentSpan.offsetTop + cursorEl.offsetTop + (cursorEl.offsetHeight * 0.5);
-
-        camTarget.x = -(cursorX - editor.offsetWidth * 0.5);
-        camTarget.y = -(cursorY - editor.offsetHeight * 0.5);
+    function moveCursorAndCameraTo(posX, posY) {
+        cursorEl.style.transform = `translate3d(${posX.toFixed(1)}px, ${(posY - cursorHalfH).toFixed(1)}px, 0px)`;
+        if (!isFinalZoomOut) {
+            camTarget.x = -(posX - editorCenterX);
+            camTarget.y = -(posY - editorCenterY);
+        }
     }
 
-    // Pre-build seluruh token lirik secara deterministik
+    function updateLineClasses(activeLineIdx) {
+        if (activeLineIdx === activeHighlightLine) return;
+        activeHighlightLine = activeLineIdx;
+        for (let i = 0; i < lineRows.length; i++) {
+            const row = lineRows[i];
+            row.classList.toggle('active-line', i === activeLineIdx && !isFinalZoomOut);
+            row.classList.toggle('past-line', i < activeLineIdx && !isFinalZoomOut);
+        }
+    }
+
+    // Pre-build seluruh elemen di awal sehingga 0 alokasi DOM saat lagu berjalan
     function initEditor() {
         editor.innerHTML = '';
         editor.classList.remove('finale-reveal');
+        lineRows = [];
+        lineStartPos = [];
         timelineChars = [];
         timelineCues = [];
+        nextCharIdx = 0;
         activeCueIndex = -1;
+        activeHighlightLine = -1;
         isFinalZoomOut = false;
-        camRecoil = 0;
-        beatEnergy = 0;
 
         isFallbackMode = false;
         isFallbackPaused = false;
@@ -1660,15 +1630,12 @@
 
         audioNotice.classList.remove('visible');
 
-        currentAccentHex = '#ff4757';
+        currentRgb = { r: 255, g: 71, b: 87 };
         popupBox.style.setProperty('--cue-accent', '#ff4757');
         popupBox.style.setProperty('--cue-glow', 'rgba(255, 71, 87, 0.24)');
 
         camCurrent = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
         camTarget  = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
-
-        cursorEl = document.createElement('span');
-        cursorEl.className = 'cursor';
 
         const fragment = document.createDocumentFragment();
         const contentMap = [];
@@ -1676,7 +1643,6 @@
         for (let i = 0; i < currentSong.totalLines; i++) {
             const lineDiv = document.createElement('div');
             lineDiv.className = 'code-line';
-            lineDiv.id = `line-row-${i}`;
 
             const numSpan = document.createElement('span');
             numSpan.className = 'line-num';
@@ -1684,18 +1650,20 @@
 
             const contentSpan = document.createElement('span');
             contentSpan.className = 'code-content';
-            contentSpan.id = `content-${i}`;
 
             lineDiv.appendChild(numSpan);
             lineDiv.appendChild(contentSpan);
             fragment.appendChild(lineDiv);
+            lineRows.push(lineDiv);
             contentMap.push(contentSpan);
         }
 
-        // Susun semua karakter beserta timestamp kemunculannya
+        // Susun semua karakter & pre-create echo ghosts
         currentSong.cues.forEach((cue, cueIdx) => {
             const targetContent = contentMap[cue.lineIdx];
+            const cueRgb = hexToRgb(cue.accentHex || '#ff4757');
             const items = [];
+
             cue.tokens.forEach((token) => {
                 if (token.isWholeWord) {
                     items.push({ text: token.text, cls: token.cls, isWholeWord: true });
@@ -1707,19 +1675,22 @@
             });
 
             const stepSec = (cue.speed || 50) / 1000;
+            const startCharIdx = timelineChars.length;
+
             items.forEach((item, k) => {
                 const span = document.createElement('span');
                 span.className = item.isWholeWord ? `char-token ${item.cls}` : `char-token ${item.cls} char-anim`;
                 span.textContent = item.text;
-                span.style.display = 'none';
                 targetContent.appendChild(span);
 
                 timelineChars.push({
                     el: span,
                     appearTime: cue.time + k * stepSec,
                     lineIdx: cue.lineIdx,
-                    shown: false,
-                    hex: cue.accentHex || '#ff4757'
+                    isSpace: item.text.trim().length === 0,
+                    rgb: cueRgb,
+                    endX: 0,
+                    midY: 0
                 });
             });
 
@@ -1727,44 +1698,45 @@
                 ? cue.time + (items.length - 1) * stepSec
                 : cue.time;
 
+            // Pre-create echo ghosts jika ada agar 0 DOM insert di tengah lagu
+            const echoEls = [];
+            if (cue.echoEffect) {
+                for (let i = 1; i <= 4; i++) {
+                    const ghost = document.createElement('div');
+                    ghost.className = 'echo-ghost';
+                    ghost.textContent = cue.echoEffect;
+                    ghost.style.opacity = '0';
+                    ghost.style.transform = `translate3d(0, 0, ${-i * 20}px)`;
+                    targetContent.appendChild(ghost);
+                    echoEls.push(ghost);
+                }
+            }
+
             timelineCues.push({
                 ...cue,
                 cueIdx,
+                 cueRgb,
+                startCharIdx,
                 endTime,
                 echoTriggered: false,
                 echoFaded: false,
-                echoEls: []
+                echoEls
             });
         });
 
+        cursorEl = document.createElement('span');
+        cursorEl.className = 'cursor';
+        cursorEl.style.opacity = '0';
+        fragment.appendChild(cursorEl);
+
         editor.appendChild(fragment);
         resizeFxCanvas();
+        measureLayoutMetrics();
         initAmbientParticles();
     }
 
-    function spawnEchoGhosts(cueObj) {
-        const contentEl = document.getElementById(`content-${cueObj.lineIdx}`);
-        if (!contentEl) return;
-        cueObj.echoEls.forEach((el) => el.remove());
-        cueObj.echoEls = [];
-
-        for (let i = 1; i <= 6; i++) {
-            const ghost = document.createElement('div');
-            ghost.className = 'echo-ghost';
-            ghost.textContent = cueObj.echoEffect;
-            ghost.style.opacity = `${0.46 - i * 0.065}`;
-            ghost.style.transform = `translateY(0px) translateZ(${-i * 20}px)`;
-            contentEl.appendChild(ghost);
-            cueObj.echoEls.push(ghost);
-
-            requestAnimationFrame(() => {
-                ghost.style.transform = `translateY(${-i * 23}px) translateZ(${-i * 22}px) scale(${1 - i * 0.025})`;
-            });
-        }
-    }
-
-    function syncTimeline(elapsed, isScrubbing) {
-        // 1. Cari cue aktif terakhir pada detik ini
+    function syncTimeline(elapsed) {
+        // 1. Cari cue aktif terakhir
         let latestIdx = -1;
         let zoomOutReached = false;
 
@@ -1776,40 +1748,26 @@
             }
         }
 
-        // 2. Sinkronisasi tiap karakter
-        let charChanged = false;
-        for (let i = 0; i < timelineChars.length; i++) {
-            const ch = timelineChars[i];
-            const shouldShow = elapsed >= ch.appearTime;
-            if (shouldShow && !ch.shown) {
-                ch.shown = true;
-                ch.el.style.display = 'inline-block';
-                charChanged = true;
-
-                if (!isScrubbing && (elapsed - ch.appearTime) < 0.14) {
-                    spawnKeystrokeSparks(ch.hex);
-                    camRecoil = Math.min(0.032, camRecoil + 0.008);
-                }
-            } else if (!shouldShow && ch.shown) {
-                ch.shown = false;
-                ch.el.style.display = 'none';
-                charChanged = true;
-            }
-        }
-
-        // 3. Transisi Cue Baru (Tema warna, rotasi kamera, guncangan beat, shockwave)
-        let cueChanged = false;
+        // 2. Transisi Cue Baru
         if (latestIdx !== activeCueIndex) {
-            const movingForward = latestIdx > activeCueIndex;
             activeCueIndex = latestIdx;
-            cueChanged = true;
 
             if (activeCueIndex >= 0) {
                 const cue = timelineCues[activeCueIndex];
-                currentAccentHex = cue.accentHex || '#ff4757';
-                popupBox.style.setProperty('--cue-accent', currentAccentHex);
+                currentRgb = cue.cueRgb;
+                cursorEl.style.opacity = '';
+                popupBox.style.setProperty('--cue-accent', cue.accentHex || '#ff4757');
                 if (cue.glowColor) {
                     popupBox.style.setProperty('--cue-glow', cue.glowColor);
+                }
+
+                updateLineClasses(cue.lineIdx);
+
+                // Pindahkan kursor ke awal baris cue jika huruf pertamanya belum muncul
+                const firstChar = timelineChars[cue.startCharIdx];
+                if (!firstChar || elapsed < firstChar.appearTime) {
+                    const startPos = lineStartPos[cue.lineIdx];
+                    if (startPos) moveCursorAndCameraTo(startPos.x, startPos.y);
                 }
 
                 if (!zoomOutReached) {
@@ -1818,204 +1776,131 @@
                     camTarget.rotY = cue.rotY;
                     camTarget.rotZ = cue.rotZ;
                 }
-
-                if (movingForward && !isScrubbing) {
-                    if (cue.shake) {
-                        popupBox.classList.remove('shake');
-                        void popupBox.offsetWidth;
-                        popupBox.classList.add('shake');
-                        spawnShockwave(currentAccentHex, true);
-                        beatEnergy = 1.0;
-                    } else if (cue.ring) {
-                        spawnShockwave(currentAccentHex, false);
-                        beatEnergy = Math.max(beatEnergy, 0.65);
-                    } else {
-                        beatEnergy = Math.max(beatEnergy, 0.35);
-                    }
-
-                    ambientGlow.style.transform = 'translate(-50%, -50%) scale(1.32)';
-                    setTimeout(() => {
-                        if (isPopupOpen) ambientGlow.style.transform = 'translate(-50%, -50%) scale(1)';
-                    }, 260);
-                }
             }
         }
 
-        // 4. Efek Echo 3D Bertingkat
+        // 3. Pointer O(1) untuk memunculkan karakter baru tanpa scan ulang seluruh array!
+        let lastRevealedChar = null;
+        while (nextCharIdx < timelineChars.length && elapsed >= timelineChars[nextCharIdx].appearTime) {
+            const ch = timelineChars[nextCharIdx];
+            ch.el.classList.add('shown');
+            lastRevealedChar = ch;
+            nextCharIdx++;
+        }
+
+        if (lastRevealedChar) {
+            updateLineClasses(lastRevealedChar.lineIdx);
+            moveCursorAndCameraTo(lastRevealedChar.endX, lastRevealedChar.midY);
+        }
+
+        // 4. Efek Echo 3D (Tanpa buat DOM baru)
         for (let i = 0; i < timelineCues.length; i++) {
             const c = timelineCues[i];
             if (!c.echoEffect) continue;
 
-            const shouldEcho = elapsed >= c.endTime;
-            const shouldFade = elapsed >= c.endTime + 3.5;
-
-            if (shouldEcho && !c.echoTriggered) {
+            if (elapsed >= c.endTime && !c.echoTriggered) {
                 c.echoTriggered = true;
-                c.echoFaded = false;
-                spawnEchoGhosts(c);
-            } else if (!shouldEcho && c.echoTriggered) {
-                c.echoTriggered = false;
-                c.echoFaded = false;
-                c.echoEls.forEach((el) => el.remove());
-                c.echoEls = [];
+                for (let k = 0; k < c.echoEls.length; k++) {
+                    const step = k + 1;
+                    const g = c.echoEls[k];
+                    g.style.opacity = `${0.44 - step * 0.08}`;
+                    g.style.transform = `translate3d(0, ${-step * 22}px, ${-step * 22}px) scale(${1 - step * 0.025})`;
+                }
             }
 
-            if (c.echoTriggered && shouldFade && !c.echoFaded) {
+            if (c.echoTriggered && elapsed >= c.endTime + 3.5 && !c.echoFaded) {
                 c.echoFaded = true;
-                c.echoEls.forEach((el) => { el.style.opacity = '0'; });
+                for (let k = 0; k < c.echoEls.length; k++) {
+                    c.echoEls[k].style.opacity = '0';
+                }
             }
 
-            if (shouldEcho && activeCueIndex === i && !zoomOutReached) {
+            if (c.echoTriggered && activeCueIndex === i && !zoomOutReached) {
                 camTarget.zoom = 1.65;
                 camTarget.rotX = 11;
             }
         }
 
         // 5. Finale Zoom-Out Reveal
-        if (zoomOutReached !== isFinalZoomOut) {
-            isFinalZoomOut = zoomOutReached;
-            if (isFinalZoomOut) {
-                editor.classList.add('finale-reveal');
-                camTarget = { x: 0, y: 0, zoom: 0.92, rotX: 0, rotY: 0, rotZ: 0 };
-                if (!isScrubbing) spawnShockwave(currentAccentHex, true);
-            } else {
-                editor.classList.remove('finale-reveal');
-                if (activeCueIndex >= 0) {
-                    const cue = timelineCues[activeCueIndex];
-                    camTarget.zoom = cue.zoom;
-                    camTarget.rotX = cue.rotX;
-                    camTarget.rotY = cue.rotY;
-                    camTarget.rotZ = cue.rotZ;
-                }
-            }
-            cueChanged = true;
-        }
-
-        // 6. Posisi Kursor & Depth-of-Field Baris Aktif
-        if (activeCueIndex >= 0 && (charChanged || cueChanged)) {
-            const activeLineIdx = timelineCues[activeCueIndex].lineIdx;
-
-            for (let i = 0; i < currentSong.totalLines; i++) {
-                const row = document.getElementById(`line-row-${i}`);
-                if (!row) continue;
-                row.classList.toggle('active-line', i === activeLineIdx && !isFinalZoomOut);
-                row.classList.toggle('past-line', i < activeLineIdx && !isFinalZoomOut);
-            }
-
-            const contentEl = document.getElementById(`content-${activeLineIdx}`);
-            if (contentEl) {
-                const tokens = contentEl.querySelectorAll('.char-token');
-                let lastShown = null;
-                for (let k = 0; k < tokens.length; k++) {
-                    if (tokens[k].style.display !== 'none') lastShown = tokens[k];
-                }
-
-                if (lastShown) {
-                    if (lastShown.nextSibling !== cursorEl) {
-                        lastShown.after(cursorEl);
-                    }
-                } else if (contentEl.firstChild !== cursorEl) {
-                    contentEl.prepend(cursorEl);
-                }
-
-                refreshCameraTargetFromCursor();
-            }
+        if (zoomOutReached && !isFinalZoomOut) {
+            isFinalZoomOut = true;
+            editor.classList.add('finale-reveal');
+            updateLineClasses(-1);
+            camTarget = { x: 0, y: 0, zoom: 0.92, rotX: 0, rotY: 0, rotZ: 0 };
         }
     }
 
-    // --- RENDER CANVAS BOKEH, SPARKS & SHOCKWAVE ---
-    function renderCanvasFX(now, playing) {
+    // --- RENDER CANVAS PARTIKEL AMBIENT HALUS ---
+    function renderCanvasFX(now, dtScale, playing) {
         ctx.clearRect(0, 0, canvasW, canvasH);
-        const rgb = hexToRgb(currentAccentHex);
 
-        beatEnergy *= 0.94;
-        camRecoil *= 0.86;
-
-        // 1. Floating 3D Ambient Dust / Bokeh
-        const speedBoost = 1 + beatEnergy * 2.8;
+        ctx.fillStyle = `rgba(${currentRgb.r}, ${currentRgb.g}, ${currentRgb.b}, 0.3)`;
+        ctx.beginPath();
         for (let i = 0; i < ambientParticles.length; i++) {
             const p = ambientParticles[i];
             if (playing) {
-                p.y += p.vy * speedBoost;
-                p.x += p.vx + Math.sin(now * 0.001 + p.phase) * 0.15;
+                p.y += p.vy * dtScale;
+                p.x += (p.vx + Math.sin(now * 0.001 + p.phase) * 0.14) * dtScale;
             }
-            if (p.y < -10) { p.y = canvasH + 10; p.x = Math.random() * canvasW; }
-            if (p.x < -10) p.x = canvasW + 10;
-            if (p.x > canvasW + 10) p.x = -10;
+            if (p.y < -8) { p.y = canvasH + 8; p.x = Math.random() * canvasW; }
+            if (p.x < -8) p.x = canvasW + 8;
+            if (p.x > canvasW + 8) p.x = -8;
 
-            const pulseAlpha = p.alpha * (0.75 + 0.25 * Math.sin(now * 0.0025 + p.phase)) + beatEnergy * 0.15;
-            ctx.beginPath();
+            ctx.moveTo(p.x + p.r, p.y);
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${Math.min(0.85, pulseAlpha)})`;
-            ctx.fill();
         }
-
-        // 2. Shockwave Rings saat Beat Drop
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-            const sw = shockwaves[i];
-            sw.r += (sw.maxR - sw.r) * 0.075 + 2.2;
-            sw.alpha *= 0.935;
-            if (sw.alpha <= 0.015 || sw.r >= sw.maxR) {
-                shockwaves.splice(i, 1);
-                continue;
-            }
-            const swRgb = hexToRgb(sw.hex);
-            ctx.beginPath();
-            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(${swRgb.r}, ${swRgb.g}, ${swRgb.b}, ${sw.alpha})`;
-            ctx.lineWidth = sw.lineWidth;
-            ctx.stroke();
-        }
-
-        // 3. Keystroke Laser Micro-Sparks
-        for (let i = sparks.length - 1; i >= 0; i--) {
-            const sp = sparks[i];
-            sp.x += sp.vx;
-            sp.y += sp.vy;
-            sp.vy += 0.06;
-            sp.life -= sp.decay;
-            if (sp.life <= 0) {
-                sparks.splice(i, 1);
-                continue;
-            }
-            const spRgb = hexToRgb(sp.hex);
-            ctx.beginPath();
-            ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${spRgb.r}, ${spRgb.g}, ${spRgb.b}, ${sp.life})`;
-            ctx.fill();
-        }
+        ctx.fill();
     }
 
-    // --- LOOP UTAMA TERPADU (HANYA BERJALAN SAAT MODAL TERBUKA) ---
+    // --- LOOP UTAMA DELTA-TIME INDEPENDENT (MULUS DI 60Hz, 120Hz, 144Hz) ---
     function animationTick(now) {
         if (!isPopupOpen) {
             rafId = null;
             return;
         }
 
+        const rawDt = lastFrameTime ? (now - lastFrameTime) / 1000 : 1 / 60;
+        lastFrameTime = now;
+        const dtScale = Math.min(2.5, Math.max(0.25, rawDt * 60));
+
         const elapsed = getCurrentElapsed(now);
         const playing = isCurrentlyPlaying();
 
-        // Update karakter, efek lirik, & target kamera
-        syncTimeline(elapsed, false);
+        // Fade-out volume bertahap menjelang akhir audio (4 detik terakhir)
+        if (!isFallbackMode && !audio.paused && Number.isFinite(audio.duration) && audio.duration > 0) {
+            const fadeDuration = Math.min(4.0, audio.duration * 0.25);
+            const remaining = audio.duration - audio.currentTime;
+            if (remaining <= fadeDuration) {
+                const ratio = Math.max(0, Math.min(1, remaining / fadeDuration));
+                const targetVol = Math.pow(ratio, 1.5);
+                if (Math.abs(audio.volume - targetVol) > 0.005) {
+                    audio.volume = targetVol;
+                }
+            } else if (audio.volume < 1) {
+                audio.volume = 1;
+            }
+        }
 
-        // Render efek partikel, sparks, & shockwave
-        renderCanvasFX(now, playing);
+        syncTimeline(elapsed);
+        renderCanvasFX(now, dtScale, playing);
 
-        // Interpolasi halus kamera 3D + Breathing Handheld Float + Mouse Parallax
-        const ease = isFinalZoomOut ? 0.045 : 0.11;
+        // Frame-rate independent exponential smoothing
+        const baseEase = isFinalZoomOut ? 0.048 : 0.115;
+        const ease = 1 - Math.pow(1 - baseEase, dtScale);
+        const tiltEase = 1 - Math.pow(1 - 0.085, dtScale);
+
         camCurrent.x += (camTarget.x - camCurrent.x) * ease;
         camCurrent.y += (camTarget.y - camCurrent.y) * ease;
-        camCurrent.zoom += ((camTarget.zoom + camRecoil) - camCurrent.zoom) * ease;
+        camCurrent.zoom += (camTarget.zoom - camCurrent.zoom) * ease;
         camCurrent.rotX += (camTarget.rotX - camCurrent.rotX) * ease;
         camCurrent.rotY += (camTarget.rotY - camCurrent.rotY) * ease;
         camCurrent.rotZ += (camTarget.rotZ - camCurrent.rotZ) * ease;
 
-        mouseTilt.x += (mouseTilt.targetX - mouseTilt.x) * 0.08;
-        mouseTilt.y += (mouseTilt.targetY - mouseTilt.y) * 0.08;
+        mouseTilt.x += (mouseTilt.targetX - mouseTilt.x) * tiltEase;
+        mouseTilt.y += (mouseTilt.targetY - mouseTilt.y) * tiltEase;
 
-        const floatX = Math.sin(now * 0.0012) * 0.65;
-        const floatY = Math.cos(now * 0.0015) * 0.65;
+        const floatX = Math.sin(now * 0.0012) * 0.6;
+        const floatY = Math.cos(now * 0.0015) * 0.6;
 
         const finalRotX = camCurrent.rotX + mouseTilt.x + floatX;
         const finalRotY = camCurrent.rotY + mouseTilt.y + floatY;
@@ -2025,13 +1910,16 @@
             `rotateX(${finalRotX.toFixed(2)}deg) ` +
             `rotateY(${finalRotY.toFixed(2)}deg) ` +
             `rotateZ(${camCurrent.rotZ.toFixed(2)}deg) ` +
-            `translate3d(${camCurrent.x.toFixed(1)}px, ${camCurrent.y.toFixed(1)}px, 0px)`;
+            `translate3d(${camCurrent.x.toFixed(2)}px, ${camCurrent.y.toFixed(2)}px, 0px)`;
 
         rafId = requestAnimationFrame(animationTick);
     }
 
     function startAnimationLoop() {
-        if (!rafId) rafId = requestAnimationFrame(animationTick);
+        if (!rafId) {
+            lastFrameTime = 0;
+            rafId = requestAnimationFrame(animationTick);
+        }
     }
 
     function stopAnimationLoop() {
@@ -2065,6 +1953,7 @@
 
         initEditor();
         audio.pause();
+        audio.volume = 1;
         audio.src = song.audioSrc;
         audio.currentTime = 0;
 
@@ -2104,6 +1993,7 @@
         isPopupOpen = false;
         stopAnimationLoop();
         audio.pause();
+        audio.volume = 1;
         audio.currentTime = 0;
     }
 
