@@ -3,141 +3,334 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LemosTree For Fun</title>
+    <title>LemosTree — Software Engineer & Photographer</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232F3E46'/%3E%3Cpath d='M32 12L17 31h8l-6 11h10v10h6V42h10l-6-11h8L32 12z' fill='%23EAE0C8'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-color: #EAE0C8;      
-            --card-bg: #F5EFE6;       
-            --text-main: #2F3E46;     
-            --text-muted: #576872;    
-            --border-color: #D3C5A8;  
-            --accent: #708090;        
-            --accent-hover: #5A6978;  
+            --bg-color: #EAE0C8;
+            --card-bg: #F5EFE6;
+            --text-main: #2F3E46;
+            --text-muted: #576872;
+            --border-color: #D3C5A8;
+            --accent: #708090;
+            --accent-hover: #5A6978;
+            --dark-surface: #1E272C;
+            --cream-soft: rgba(234, 224, 200, 0.85);
+            --glass-bg: rgba(47, 62, 70, 0.72);
+            --glass-border: rgba(234, 224, 200, 0.18);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        html { scroll-behavior: smooth; }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
         body {
             margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.7;
             overflow-x: hidden;
         }
-        a { text-decoration: none; color: var(--accent); }
 
-        /* Navbar Styling */
-        nav {
-            position: fixed;
-            top: 0; left: 0; width: 100%;
-            background: rgba(90, 105, 120, 0.9);
-            backdrop-filter: blur(8px);
-            border-bottom: none;
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 40px; box-sizing: border-box; z-index: 1000;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
-        .nav-logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; color: #fff; }
-        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
-        .nav-right { display: flex; align-items: center; gap: 24px; }
-        .nav-links a { color: #EAE0C8; font-size: 0.95rem; font-weight: 500; transition: color 0.2s ease; }
-        .nav-links a:hover { color: #fff; }
-        .nav-profile-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent); }
 
         /* -------------------------------------
-           HEADER & BACKGROUND KOLASE FOTO 
+           FLOATING GLASS NAVBAR
+           ------------------------------------- */
+        nav {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 48px);
+            max-width: 1160px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px 10px 24px;
+            z-index: 1000;
+            box-shadow: 0 12px 36px rgba(15, 22, 26, 0.28);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: #fff;
+        }
+
+        .nav-logo-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(234, 224, 200, 0.14);
+            border: 1px solid rgba(234, 224, 200, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-color);
+        }
+
+        .nav-logo-icon svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--cream-soft);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 999px;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(234, 224, 200, 0.12);
+        }
+
+        .nav-profile-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--bg-color), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--text-main);
+            display: block;
+        }
+
+        /* -------------------------------------
+           HEADER & BACKGROUND KOLASE FOTO
            ------------------------------------- */
         header {
-            position: relative; height: 100vh;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; padding: 0 20px; overflow: hidden; color: #fff; 
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px 60px;
+            overflow: hidden;
+            color: #fff;
+            background-color: #232E35;
         }
 
         .header-bg-wrapper {
-            position: absolute; top: 50%; left: 50%; width: 120vw; height: 150vh;
-            transform: translate(-50%, -50%) rotate(-8deg); 
-            z-index: -2; display: flex; flex-direction: column; gap: 15px; justify-content: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 130vw;
+            height: 145vh;
+            transform: translate(-50%, -50%) rotate(-8deg);
+            z-index: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: center;
+            pointer-events: none;
         }
 
-        .slider-track { display: flex; gap: 15px; width: max-content; }
+        body.modal-open .slider-track {
+            animation-play-state: paused;
+        }
 
-        .track-fast { animation: scrollRight 60s linear infinite; }
-        .track-slow { animation: scrollRight 80s linear infinite; }
-        .track-medium { animation: scrollRight 70s linear infinite; }
-        .track-v-slow { animation: scrollRight 90s linear infinite; }
+        .slider-track {
+            display: flex;
+            gap: 16px;
+            width: max-content;
+            will-change: transform;
+        }
+
+        .track-1 { animation: scrollRight 68s linear infinite; }
+        .track-2 { animation: scrollLeft 82s linear infinite; }
+        .track-3 { animation: scrollRight 74s linear infinite; }
+        .track-4 { animation: scrollLeft 92s linear infinite; }
 
         @keyframes scrollRight {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0%); }
+            0% { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes scrollLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
         .slider-track img {
-            height: 22vh; width: auto; min-width: 250px;
-            object-fit: cover; border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            filter: grayscale(10%) contrast(105%); 
+            height: 23vh;
+            width: 310px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            filter: grayscale(12%) contrast(104%) brightness(0.92);
+            background: rgba(234, 224, 200, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
         }
 
         .header-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to bottom, rgba(47, 62, 70, 0.65), rgba(47, 62, 70, 0.9));
-            z-index: -1;
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(47, 62, 70, 0.48) 0%, rgba(26, 35, 40, 0.88) 85%),
+                linear-gradient(to bottom, rgba(31, 41, 47, 0.65) 0%, rgba(31, 41, 47, 0.45) 50%, rgba(29, 35, 38, 0.95) 100%);
+            z-index: 1;
+            pointer-events: none;
         }
 
-        @keyframes slideInFromLeft {
-            0% { opacity: 0; transform: translateX(-80px); }
-            100% { opacity: 1; transform: translateX(0); }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        .moving-text { animation: slideInFromLeft 1.2s ease-out forwards; }
 
-        h1 { font-size: 4.5rem; margin-bottom: 10px; font-weight: 800; letter-spacing: -2px; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        p.subtitle { font-size: 1.25rem; color: #EAE0C8; max-width: 650px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-        
-        footer { text-align: center; padding: 40px 20px; background: #2d2b27; color: #fff; font-size: 0.9rem; border-top: 1px solid var(--border-color); }
+        h1 {
+            font-size: clamp(3.1rem, 8vw, 5.25rem);
+            margin: 0 0 12px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            color: #fff;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            animation: revealUp 1s var(--ease-out-expo) 0.18s forwards;
+        }
+
+        p.subtitle {
+            margin: 0 0 32px;
+            font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+            font-weight: 400;
+            color: var(--bg-color);
+            letter-spacing: 0.2px;
+            max-width: 560px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            animation: revealUp 1s var(--ease-out-expo) 0.32s forwards;
+        }
+
+        @keyframes revealUp {
+            0% { opacity: 0; transform: translateY(24px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
 
         /* -------------------------------------
-           FLOATING MUSIC BUTTON & MENU (KIRI BAWAH)
+           FLOATING MUSIC WIDGET (ENHANCED SONIC UI)
            ------------------------------------- */
         .music-widget {
             position: fixed;
-            bottom: 24px;
-            left: 24px;
+            bottom: 26px;
+            left: 26px;
             z-index: 1500;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 10px;
         }
 
         .music-menu {
-            display: none;
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            display: flex;
             flex-direction: column;
-            min-width: 255px;
-            background: rgba(47, 62, 70, 0.95);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(234, 224, 200, 0.25);
-            border-radius: 14px;
-            padding: 8px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-            animation: slideUpMenu 0.2s ease-out;
+            gap: 6px;
+            min-width: 305px;
+            background: rgba(26, 34, 40, 0.92);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(234, 224, 200, 0.22);
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow:
+                0 22px 55px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px) scale(0.94);
+            transform-origin: bottom left;
+            transition:
+                opacity 0.25s ease,
+                transform 0.35s var(--ease-spring),
+                visibility 0.25s;
         }
 
         .music-menu.open {
-            display: flex;
-        }
-
-        @keyframes slideUpMenu {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
         }
 
         .music-menu-header {
-            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #EAE0C8;
-            opacity: 0.7;
-            padding: 6px 12px 4px;
+            letter-spacing: 1.2px;
+            color: var(--bg-color);
+            opacity: 0.75;
+            padding: 4px 10px 8px;
+            border-bottom: 1px solid rgba(234, 224, 200, 0.1);
+            margin-bottom: 2px;
         }
 
         .music-option {
@@ -145,202 +338,461 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            background: transparent;
-            border: none;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             color: #fff;
             font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 500;
             padding: 10px 12px;
-            border-radius: 10px;
+            border-radius: 14px;
             cursor: pointer;
             text-align: left;
-            transition: background 0.2s ease;
+            opacity: 0;
+            transform: translateY(8px);
+            transition:
+                background 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s var(--ease-out-expo),
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
         }
 
+        .music-menu.open .music-option {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-menu.open .music-option:nth-of-type(1) { transition-delay: 0.04s; }
+        .music-menu.open .music-option:nth-of-type(2) { transition-delay: 0.09s; }
+
         .music-option:hover {
-            background: rgba(234, 224, 200, 0.16);
+            background: rgba(234, 224, 200, 0.12);
+            border-color: rgba(234, 224, 200, 0.28);
+            transform: translateX(4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
         }
 
         .music-option-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        /* Piringan Vinyl Mini Berputar */
+        .vinyl-disc {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, #181c20 0 18%, var(--disc-accent, #ff4757) 19% 35%, #111418 36% 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            position: relative;
+            flex-shrink: 0;
+            animation: spinVinyl 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-disc::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+
+        .music-option:hover .vinyl-disc {
+            animation-play-state: running;
+        }
+
+        @keyframes spinVinyl {
+            to { transform: rotate(360deg); }
+        }
+
+        .music-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 2px;
+        }
+
+        .music-track-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .music-track-sub {
+            font-size: 0.72rem;
+            color: rgba(234, 224, 200, 0.6);
+        }
+
+        .music-right-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Mini Equalizer Bars di Menu */
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+            opacity: 0.45;
+            transition: opacity 0.2s ease;
+        }
+
+        .music-option:hover .eq-bars {
+            opacity: 1;
+        }
+
+        .eq-bars span {
+            width: 2.5px;
+            border-radius: 2px;
+            background: var(--bg-color);
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+
+        .music-option:hover .eq-bars span:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(2) { animation: eqBounce 0.42s ease-in-out 0.12s infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(3) { animation: eqBounce 0.62s ease-in-out 0.22s infinite alternate; }
+        .music-option:hover .eq-bars span:nth-child(4) { animation: eqBounce 0.48s ease-in-out 0.07s infinite alternate; }
+
+        @keyframes eqBounce {
+            0% { height: 3px; background: #EAE0C8; }
+            100% { height: 14px; background: #ff6b78; }
         }
 
         .music-option .badge {
-            font-size: 0.7rem;
-            padding: 2px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            padding: 3px 8px;
             border-radius: 999px;
-            background: rgba(255, 59, 59, 0.2);
-            color: #ff6b6b;
-            border: 1px solid rgba(255, 59, 59, 0.35);
+            background: rgba(255, 71, 87, 0.15);
+            color: #ff7b86;
+            border: 1px solid rgba(255, 71, 87, 0.32);
         }
 
+        /* FAB dengan Gelombang Sonic Berdenyut */
         .music-fab {
-            width: 52px;
-            height: 52px;
+            position: relative;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            background: rgba(90, 105, 120, 0.92);
-            backdrop-filter: blur(8px);
-            border: 1.5px solid rgba(234, 224, 200, 0.4);
-            color: #EAE0C8;
+            background: rgba(47, 62, 70, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(234, 224, 200, 0.42);
+            color: var(--bg-color);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-            transition: all 0.25s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+            transition: all 0.32s var(--ease-spring);
         }
 
-        .music-fab:hover {
-            background: #EAE0C8;
-            color: #2F3E46;
-            transform: scale(1.06);
+        .music-fab::before,
+        .music-fab::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            border: 1px solid rgba(234, 224, 200, 0.45);
+            pointer-events: none;
+            animation: sonicPulse 2.8s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+        }
+
+        .music-fab::after {
+            animation-delay: 1.4s;
+        }
+
+        @keyframes sonicPulse {
+            0% { transform: scale(1); opacity: 0.65; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+
+        .music-fab:hover,
+        .music-fab.active {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border-color: #fff;
+            transform: scale(1.1) rotate(-8deg);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
         }
 
         .music-fab svg {
-            width: 22px;
-            height: 22px;
+            width: 23px;
+            height: 23px;
             fill: currentColor;
+            position: relative;
+            z-index: 2;
         }
 
         /* -------------------------------------
-           POP-UP MODAL & ANIMASI KAMERA 3D ENHANCED
+           POP-UP MODAL & SINEMATIK KAMERA 3D
            ------------------------------------- */
         .popup-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(12, 15, 18, 0.88);
-            backdrop-filter: blur(12px);
+            background: rgba(7, 9, 12, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             padding: 20px;
-            animation: fadeInModal 0.3s ease;
+            animation: fadeInModal 0.35s var(--ease-out-expo);
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         .popup-box {
+            --cue-accent: #ff4757;
+            --cue-glow: rgba(255, 71, 87, 0.25);
             position: relative;
             width: 100%;
-            max-width: 900px;
-            height: 550px;
-            background: radial-gradient(circle at 50% 45%, #0d0e12 0%, #020203 100%);
-            border: 1px solid rgba(234, 224, 200, 0.22);
-            border-radius: 18px;
+            max-width: 960px;
+            height: 580px;
+            background: radial-gradient(circle at 50% 42%, #111520 0%, #050609 78%, #020204 100%);
+            border: 1px solid rgba(234, 224, 200, 0.2);
+            border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 45px rgba(255, 34, 34, 0.16);
-            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
-            color: #e0e0e0;
+            box-shadow:
+                0 35px 100px rgba(0, 0, 0, 0.95),
+                0 0 65px var(--cue-glow);
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            color: #e6edf3;
             text-align: left;
-            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+            transition: box-shadow 0.5s ease, border-color 0.5s ease;
         }
 
-        /* Efek guncangan halus saat beat drop */
-        @keyframes beatShake {
-            0% { transform: translate(0, 0) scale(1); }
-            20% { transform: translate(-3px, 2px) scale(1.008); }
-            40% { transform: translate(3px, -2px) scale(1.004); }
-            60% { transform: translate(-2px, -1px) scale(1.002); }
-            100% { transform: translate(0, 0) scale(1); }
+        /* Efek Beat Drop + Chromatic Aberration */
+        @keyframes beatImpact {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: drop-shadow(0 0 0 transparent);
+            }
+            18% {
+                transform: translate3d(-4px, 3px, 0) scale(1.012);
+                filter: contrast(112%) brightness(1.08);
+            }
+            38% {
+                transform: translate3d(4px, -3px, 0) scale(1.006);
+            }
+            62% {
+                transform: translate3d(-2px, 1px, 0) scale(1.002);
+            }
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+                filter: none;
+            }
         }
+
         .popup-box.shake {
-            animation: beatShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+            animation: beatImpact 0.42s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Grid tipis & ambient glow di latar belakang */
+        /* Perspektif Grid 3D + Scanline Halus */
         .bg-grid {
             position: absolute;
             inset: 0;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 36px 36px;
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.95) 20%, transparent 85%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.95) 20%, transparent 85%);
             pointer-events: none;
             z-index: 1;
+        }
+
+        /* Canvas Partikel, Sparks & Shockwave */
+        #fxCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
         }
 
         .ambient-glow {
             position: absolute;
-            width: 380px;
-            height: 380px;
+            width: 480px;
+            height: 480px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 34, 34, 0.16) 0%, transparent 70%);
-            top: 50%;
+            background: radial-gradient(circle, var(--cue-glow) 0%, transparent 70%);
+            top: 48%;
             left: 50%;
             transform: translate(-50%, -50%);
             pointer-events: none;
-            z-index: 1;
-            transition: transform 0.3s ease, background 0.6s ease;
+            z-index: 2;
+            transition: transform 0.35s var(--ease-out-expo), background 0.55s ease;
         }
 
-        .popup-title-bar {
+        /* Header Bar ala Modern IDE + Quick Track Switcher */
+        .popup-header {
             position: absolute;
-            top: 16px;
-            left: 20px;
-            z-index: 20;
-            font-size: 0.8rem;
-            color: rgba(234, 224, 200, 0.65);
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            padding: 0 18px;
             display: flex;
             align-items: center;
-            gap: 8px;
-            pointer-events: none;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(10, 12, 18, 0.92), rgba(10, 12, 18, 0));
+            z-index: 25;
         }
 
-        .popup-title-bar .rec-dot {
-            width: 8px;
-            height: 8px;
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .window-dots {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .win-dot {
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
-            background: #ff2222;
-            box-shadow: 0 0 10px #ff2222;
-            animation: pulseRec 1.5s infinite;
+            opacity: 0.85;
+        }
+        .win-dot.red { background: #ff5f56; }
+        .win-dot.yellow { background: #ffbd2e; }
+        .win-dot.green { background: #27c93f; }
+
+        .track-tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .track-tab {
+            background: transparent;
+            border: none;
+            color: rgba(234, 224, 200, 0.55);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.22s ease;
+        }
+
+        .track-tab:hover {
+            color: #fff;
+        }
+
+        .track-tab.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .track-tab .rec-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cue-accent);
+            box-shadow: 0 0 10px var(--cue-accent);
+            display: none;
+            animation: pulseRec 1.4s infinite;
+        }
+
+        .track-tab.active .rec-dot {
+            display: inline-block;
         }
 
         @keyframes pulseRec {
             0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.3); opacity: 0.6; }
+            50% { transform: scale(1.35); opacity: 0.5; }
         }
 
         .popup-close {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            z-index: 20;
-            background: rgba(255, 255, 255, 0.1);
-            color: #EAE0C8;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            width: 36px;
-            height: 36px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--bg-color);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s ease;
+            transition: all 0.25s var(--ease-out-expo);
         }
+
         .popup-close:hover {
-            background: #ff2222;
+            background: #ff3b3b;
             color: #fff;
-            border-color: #ff2222;
+            border-color: #ff3b3b;
+            transform: rotate(90deg) scale(1.06);
         }
 
-        @keyframes fadeInModal {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
+        .audio-notice {
+            position: absolute;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 24;
+            background: rgba(255, 165, 2, 0.13);
+            border: 1px solid rgba(255, 165, 2, 0.35);
+            color: #ffd27d;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.74rem;
+            padding: 4px 14px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
         }
 
+        .audio-notice.visible {
+            opacity: 1;
+        }
+
+        /* Viewport Kamera 3D */
         .camera-viewport {
             width: 100%;
             height: 100%;
-            perspective: 950px;
+            perspective: 980px;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
-            z-index: 5;
-            box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.96);
+            z-index: 8;
+            box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.92);
         }
 
         .camera-rig {
@@ -350,268 +802,405 @@
         }
 
         .editor-container {
-            padding: 40px;
+            padding: 44px;
             position: relative;
             transform-style: preserve-3d;
         }
 
+        /* Depth-of-Field Baris Kode (Tanpa Bar Kotak agar Menyatu dengan Background) */
         .code-line {
             display: flex;
             align-items: center;
-            min-height: 40px;
-            font-size: 1.45rem;
+            min-height: 41px;
+            font-size: 1.44rem;
             line-height: 1.65;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             position: relative;
-            padding: 0 10px;
-            border-radius: 6px;
-            transition: background 0.3s ease;
+            padding: 0 14px;
+            background: transparent;
+            transition:
+                opacity 0.45s ease,
+                filter 0.45s ease,
+                transform 0.45s var(--ease-out-expo);
+        }
+
+        .code-line.past-line {
+            opacity: 0.5;
+            filter: blur(0.45px);
         }
 
         .code-line.active-line {
-            background: linear-gradient(90deg, rgba(255, 34, 34, 0.09) 0%, transparent 85%);
+            opacity: 1;
+            filter: none;
+            background: transparent;
+        }
+
+        /* Saat Zoom-Out Akhir: Semua baris tajam sempurna & bersinar halus */
+        .editor-container.finale-reveal .code-line {
+            opacity: 1 !important;
+            filter: none !important;
         }
 
         .line-num {
-            color: #3d3d45;
+            color: #383e4a;
             width: 44px;
             user-select: none;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             text-align: right;
             padding-right: 20px;
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
         .code-line.active-line .line-num {
-            color: #ff4747;
-            text-shadow: 0 0 8px rgba(255, 71, 71, 0.5);
+            color: var(--cue-accent);
+            text-shadow: 0 0 10px var(--cue-accent);
+            font-weight: 700;
         }
 
-        .code-content { white-space: pre; position: relative; }
+        .code-content {
+            white-space: pre;
+            position: relative;
+        }
 
-        /* Animasi kemunculan tiap karakter */
-        @keyframes charPop {
-            0% { opacity: 0; transform: translateY(4px) scale(1.15); filter: brightness(1.8); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+        /* Animasi Kemunculan Karakter 3D Flip + Neon Flash */
+        @keyframes charFlipPop {
+            0% {
+                opacity: 0;
+                transform: perspective(300px) rotateX(-55deg) translateY(7px) scale(1.22);
+                filter: brightness(2.2) blur(1px);
+            }
+            60% {
+                opacity: 1;
+                transform: perspective(300px) rotateX(8deg) translateY(-1px) scale(1.03);
+                filter: brightness(1.35);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(300px) rotateX(0deg) translateY(0) scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        .char-token {
+            white-space: pre;
         }
 
         .char-anim {
-            display: inline-block;
-            animation: charPop 0.16s ease-out forwards;
+            animation: charFlipPop 0.2s var(--ease-out-expo) forwards;
         }
 
-        /* Syntax Highlighting + Glow */
-        .kw { color: #ff4757; font-weight: bold; text-shadow: 0 0 12px rgba(255, 71, 87, 0.45); }
-        .str { color: #ffa502; text-shadow: 0 0 12px rgba(255, 165, 2, 0.4); }
-        .toxin { color: #00f5d4; text-shadow: 0 0 14px rgba(0, 245, 212, 0.55); }
-        .med { color: #70a1ff; text-shadow: 0 0 14px rgba(112, 161, 255, 0.55); }
-        .fn { color: #ff5252; text-shadow: 0 0 12px rgba(255, 82, 82, 0.45); }
-        .fn-alt { color: #ffbe76; text-shadow: 0 0 10px rgba(255, 190, 118, 0.35); }
-        .prop { color: #70a1ff; text-shadow: 0 0 12px rgba(112, 161, 255, 0.45); }
+        /* Syntax Highlighting + Rich Neon Glow */
+        .kw { color: #ff4757; font-weight: 700; text-shadow: 0 0 14px rgba(255, 71, 87, 0.55); }
+        .str { color: #ffa502; text-shadow: 0 0 14px rgba(255, 165, 2, 0.5); }
+        .toxin { color: #00f5d4; font-weight: 600; text-shadow: 0 0 18px rgba(0, 245, 212, 0.65); }
+        .med { color: #70a1ff; font-weight: 600; text-shadow: 0 0 16px rgba(112, 161, 255, 0.6); }
+        .fn { color: #ff5252; font-weight: 600; text-shadow: 0 0 14px rgba(255, 82, 82, 0.55); }
+        .fn-alt { color: #ffbe76; text-shadow: 0 0 12px rgba(255, 190, 118, 0.45); }
+        .prop { color: #70a1ff; text-shadow: 0 0 14px rgba(112, 161, 255, 0.5); }
         .prop-alt { color: #ffbe76; }
-        .comment { color: #747d8c; font-style: italic; }
+        .comment { color: #838ea0; font-style: italic; text-shadow: 0 0 10px rgba(131, 142, 160, 0.25); }
         .op { color: #f1f2f6; }
 
-        /* Efek Glitch pada kata kunci beracun / dramatis */
+        /* Efek Kata Spesial: Glitch, Shatter, Bloom, Mirror */
         @keyframes textGlitch {
-            0% { transform: translate(0); text-shadow: -2px 0 #ff2222, 2px 0 #00f5d4; }
-            25% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ff2222, -2px 0 #00f5d4; }
-            50% { transform: translate(2px, -1px); }
+            0% { transform: translate(0); text-shadow: -3px 0 #ff2222, 3px 0 #00f5d4; }
+            20% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: 3px 0 #ff2222, -3px 0 #00f5d4; }
+            45% { transform: translate(3px, -1px) skewX(5deg); text-shadow: -2px 0 #00f5d4, 2px 0 #ff2222; }
             75% { transform: translate(-1px, -1px); }
             100% { transform: translate(0); }
         }
+
         .glitch-word {
-            display: inline-block;
-            animation: charPop 0.16s ease-out forwards, textGlitch 0.35s ease-in-out 2;
+            animation: charFlipPop 0.18s ease-out forwards, textGlitch 0.42s ease-in-out 2;
         }
 
-        /* Kursor Merah Menyala */
-        .cursor {
-            display: inline-block;
-            width: 13px;
-            height: 26px;
-            background-color: #ff2222;
-            box-shadow: 0 0 14px #ff2222, 0 0 28px #ff0000, 0 0 45px rgba(255, 0, 0, 0.7);
-            vertical-align: middle;
-            margin-left: 3px;
-            border-radius: 2px;
-            animation: blink 0.7s infinite;
+        @keyframes wordShatter {
+            0% { opacity: 0; transform: scale(1.35) skewX(-14deg); filter: brightness(2.5); }
+            35% { opacity: 1; transform: translate(-2px, 2px) rotate(-3deg); text-shadow: -3px 0 #ff003c, 3px 0 #ffa502; }
+            70% { transform: translate(2px, -1px) rotate(1.5deg); }
+            100% { transform: translate(0, 0) rotate(0); }
         }
 
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0.15; }
+        .word-shatter {
+            animation: wordShatter 0.45s var(--ease-out-expo) forwards;
         }
 
-        /* Pantulan Cermin di kata mirror */
+        @keyframes warmBloom {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 6px rgba(255, 165, 2, 0.35)); }
+            50% { filter: brightness(1.22) drop-shadow(0 0 16px rgba(255, 107, 120, 0.75)); }
+        }
+
+        .word-bloom {
+            animation: charFlipPop 0.25s var(--ease-out-expo) forwards, warmBloom 2.4s ease-in-out infinite;
+        }
+
+        /* Pantulan Cermin Berkilau di bawah kata "mirror" */
         .mirror-reflection {
             position: relative;
-            display: inline-block;
-            animation: charPop 0.25s ease-out forwards;
+            animation: charFlipPop 0.28s var(--ease-out-expo) forwards;
         }
+
+        @keyframes mirrorRipple {
+            0%, 100% { transform: scaleY(-1) skewX(0deg); opacity: 0.55; }
+            50% { transform: scaleY(-1.05) skewX(4deg); opacity: 0.8; }
+        }
+
         .mirror-reflection::after {
             content: "mirror";
             position: absolute;
             left: 0;
-            top: 95%;
+            top: 94%;
             transform: scaleY(-1);
-            color: rgba(112, 161, 255, 0.42);
-            text-shadow: 0 0 10px rgba(112, 161, 255, 0.4);
-            border-top: 1px solid rgba(112, 161, 255, 0.35);
+            color: rgba(112, 161, 255, 0.55);
+            text-shadow: 0 0 12px rgba(112, 161, 255, 0.55);
+            border-top: 1px solid rgba(112, 161, 255, 0.4);
             pointer-events: none;
-            mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            animation: mirrorRipple 2.6s ease-in-out infinite;
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
         }
 
-        /* Efek Tumpukan Echo bertingkat */
+        /* Kursor Laser Dinamis Mengikuti Mood Lagu */
+        .cursor {
+            display: inline-block;
+            width: 11px;
+            height: 25px;
+            background-color: var(--cue-accent);
+            box-shadow:
+                0 0 12px var(--cue-accent),
+                0 0 26px var(--cue-accent),
+                0 0 44px rgba(255, 255, 255, 0.35);
+            vertical-align: middle;
+            margin-left: 3px;
+            border-radius: 2px;
+            animation: blinkCursor 0.72s infinite;
+            transition: background-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        @keyframes blinkCursor {
+            0%, 52% { opacity: 1; }
+            53%, 100% { opacity: 0.2; }
+        }
+
+        /* Holographic 3D Echo Trails */
         .echo-ghost {
             position: absolute;
             left: 0;
-            color: rgba(255, 255, 255, 0.18);
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+            top: 0;
+            color: rgba(255, 255, 255, 0.24);
+            text-shadow: 0 0 12px var(--cue-accent);
             pointer-events: none;
             white-space: pre;
-            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        /* --- PENGATURAN RESPONSIF UNTUK HP / MOBILE --- */
-        @media (max-width: 768px) {
-            nav {
-                flex-direction: column; 
-                align-items: flex-start;
-                padding: 15px 20px;
-                gap: 12px;
-            }
-            .nav-right {
-                width: 100%;
-                justify-content: flex-start;
-                gap: 15px;
-            }
-            .nav-links {
-                flex-wrap: wrap;
-                gap: 12px 15px;
-            }
-            .nav-links a {
-                font-size: 0.85rem; 
-            }
-            .nav-profile-img {
-                width: 32px;
-                height: 32px;
-                margin-left: auto;
-            }
-            
-            h1 {
-                font-size: 3rem; 
-            }
-            p.subtitle {
-                font-size: 1rem;
-                padding: 0 10px;
-            }
-            .music-widget {
-                bottom: 18px;
-                left: 18px;
-            }
-            .popup-box {
-                height: 430px;
-            }
-            .code-line {
-                font-size: 1.05rem;
-                min-height: 32px;
-            }
+            transition: opacity 0.9s ease, transform 0.95s var(--ease-out-expo);
         }
 
-        /* Footer & Link Instagram */
+        /* -------------------------------------
+           FOOTER
+           ------------------------------------- */
+        footer {
+            text-align: center;
+            padding: 44px 24px;
+            background: #1D2326;
+            color: #fff;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(234, 224, 200, 0.12);
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
         .footer-ig {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            padding: 8px 18px;
+            gap: 9px;
+            padding: 9px 20px;
             border-radius: 999px;
-            background: rgba(234, 224, 200, 0.1);
-            border: 1px solid rgba(234, 224, 200, 0.25);
-            color: #EAE0C8;
-            font-size: 0.95rem;
+            background: rgba(234, 224, 200, 0.08);
+            border: 1px solid rgba(234, 224, 200, 0.22);
+            color: var(--bg-color);
+            font-size: 0.92rem;
             font-weight: 500;
-            transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+            transition: all 0.25s var(--ease-out-expo);
         }
+
         .footer-ig:hover {
-            background: var(--accent);
-            color: #fff;
+            background: var(--bg-color);
+            color: var(--text-main);
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
+
         .footer-ig svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             fill: currentColor;
         }
+
         footer p {
             margin: 0;
-            color: #EAE0C8;
-            opacity: 0.8;
+            color: var(--bg-color);
+            opacity: 0.65;
+            font-size: 0.85rem;
+        }
+
+        /* -------------------------------------
+           RESPONSIF MOBILE
+           ------------------------------------- */
+        @media (max-width: 768px) {
+            nav {
+                top: 12px;
+                width: calc(100% - 24px);
+                padding: 8px 12px 8px 18px;
+            }
+
+            .nav-logo { font-size: 1.02rem; }
+            .nav-right { gap: 10px; }
+            .nav-links a { font-size: 0.82rem; padding: 5px 10px; }
+            .nav-profile-wrap { width: 34px; height: 34px; }
+            .slider-track img { height: 19vh; width: 230px; }
+
+            .music-widget { bottom: 18px; left: 18px; }
+            .music-menu { min-width: 275px; }
+
+            .popup-box { height: 480px; }
+            .window-dots { display: none; }
+            .track-tab { font-size: 0.66rem; padding: 4px 9px; }
+
+            .code-line {
+                font-size: 1rem;
+                min-height: 32px;
+            }
+
+            .cursor {
+                width: 8px;
+                height: 19px;
+            }
         }
     </style>
 </head>
 <body>
 
-<!-- Navbar Atas -->
-<nav>
-    <div class="nav-logo">LemosTree.</div>
+<!-- Floating Glass Navbar -->
+<nav aria-label="Navigasi Utama">
+    <a href="#home" class="nav-logo">
+        <span class="nav-logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M32 10L15 31h9l-6 12h11v11h6V43h11l-6-12h9L32 10z"/></svg>
+        </span>
+        <span>LemosTree.</span>
+    </a>
+
     <div class="nav-right">
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
         </ul>
-        <img src="profile.jpg" alt="Foto Profil" class="nav-profile-img" onerror="this.src='profile.png'">
+        <div class="nav-profile-wrap">
+            <img
+                src="profile.jpg"
+                alt="Foto Profil LemosTree"
+                class="nav-profile-img"
+                data-fallback-step="0"
+                onerror="handleProfileFallback(this)"
+            >
+        </div>
     </div>
 </nav>
 
-<!-- Header dengan Background Kolase Foto Bergerak -->
+<!-- Hero Header dengan Kolase Foto Bergerak -->
 <header id="home">
-    <div class="header-bg-wrapper" id="photoContainer"></div>
-    <div class="header-overlay"></div>
+    <div class="header-bg-wrapper" id="photoContainer" aria-hidden="true"></div>
+    <div class="header-overlay" aria-hidden="true"></div>
 
-    <h1 class="moving-text">LemosTree</h1>
-    <p class="subtitle moving-text" style="animation-delay: 0.2s;">Software Engineer & Photographer</p>
+    <div class="hero-content">
+        <h1>LemosTree</h1>
+        <p class="subtitle">Software Engineer &amp; Photographer</p>
+    </div>
 </header>
 
 <!-- Tombol Musik & Pilihan Lagu di Pojok Kiri Bawah -->
 <div class="music-widget" id="musicWidget">
-    <div class="music-menu" id="musicMenu">
-        <div class="music-menu-header">Pilih Musik</div>
-        <button class="music-option" onclick="pilihMusik('idontwanabeyoueneymore')">
+    <div class="music-menu" id="musicMenu" role="menu">
+        <div class="music-menu-header">
+            <span>Pilih Musik</span>
+            <span>3D Cinema</span>
+        </div>
+
+        <button type="button" class="music-option" onclick="pilihMusik('idontwanabeyoueneymore')">
             <span class="music-option-left">
-                <span>🎵</span>
-                <span>idontwanabeyoueneymore</span>
+                <span class="vinyl-disc" style="--disc-accent: #ff4757;"></span>
+                <span class="music-meta">
+                    <span class="music-track-name">idontwanabeyoueneymore</span>
+                    <span class="music-track-sub">Melancholic Acoustic</span>
+                </span>
             </span>
-            <span class="badge">Code</span>
+            <span class="music-right-meta">
+                <span class="eq-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="badge">.js</span>
+            </span>
         </button>
-        <button class="music-option" onclick="pilihMusik('thecure')">
+
+        <button type="button" class="music-option" onclick="pilihMusik('thecure')">
             <span class="music-option-left">
-                <span>🎵</span>
-                <span>the cure</span>
+                <span class="vinyl-disc" style="--disc-accent: #00f5d4;"></span>
+                <span class="music-meta">
+                    <span class="music-track-name">the cure</span>
+                    <span class="music-track-sub">Dark Beat &amp; Glitch</span>
+                </span>
             </span>
-            <span class="badge">Code</span>
+            <span class="music-right-meta">
+                <span class="eq-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="badge">.js</span>
+            </span>
         </button>
     </div>
 
-    <button class="music-fab" id="musicFab" onclick="toggleMusicMenu()" title="Pilih Musik" aria-label="Pilih Musik">
+    <button type="button" class="music-fab" id="musicFab" onclick="toggleMusicMenu(event)" title="Pilih Musik" aria-label="Pilih Musik">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
         </svg>
     </button>
 </div>
 
-<!-- Modal Pop-Up Animasi Kode 3D -->
-<div id="popupAnimasi" class="popup-overlay" onclick="tutupPopupLuar(event)">
+<!-- Modal Pop-Up Animasi Kode 3D Sinematik -->
+<div id="popupAnimasi" class="popup-overlay" onclick="tutupPopupLuar(event)" role="dialog" aria-modal="true" aria-label="Pemutar Animasi Kode 3D">
     <div class="popup-box" id="popupBox">
         <div class="bg-grid"></div>
         <div class="ambient-glow" id="ambientGlow"></div>
-        <div class="popup-title-bar">
-            <span class="rec-dot"></span>
-            <span id="popupSongTitle">idontwanabeyoueneymore.py</span>
+        <canvas id="fxCanvas"></canvas>
+
+        <div class="popup-header">
+            <div class="header-left">
+                <div class="window-dots" aria-hidden="true">
+                    <span class="win-dot red"></span>
+                    <span class="win-dot yellow"></span>
+                    <span class="win-dot green"></span>
+                </div>
+                <div class="track-tabs" role="tablist">
+                    <button type="button" class="track-tab active" id="tab-idontwanabeyoueneymore" onclick="pilihMusik('idontwanabeyoueneymore')">
+                        <span class="rec-dot"></span>
+                        <span>idontwanabeyoueneymore.js</span>
+                    </button>
+                    <button type="button" class="track-tab" id="tab-thecure" onclick="pilihMusik('thecure')">
+                        <span class="rec-dot"></span>
+                        <span>the_cure.js</span>
+                    </button>
+                </div>
+            </div>
+            <button type="button" class="popup-close" onclick="tutupPopupAnimasi()" title="Tutup (Esc)" aria-label="Tutup">✕</button>
         </div>
-        <button class="popup-close" onclick="tutupPopupAnimasi()" title="Tutup">✕</button>
-        <div class="camera-viewport">
+
+        <div class="audio-notice" id="audioNotice">Mode simulasi visual aktif (file audio lokal belum ditemukan)</div>
+
+        <div class="camera-viewport" id="cameraViewport">
             <div class="camera-rig" id="cameraRig">
                 <div class="editor-container" id="editor"></div>
             </div>
@@ -620,94 +1209,125 @@
 </div>
 
 <!-- Audio Pemutar -->
-<audio id="audioPlayer" preload="auto"></audio>
+<audio id="audioPlayer" preload="metadata"></audio>
 
 <footer>
-    <a href="https://www.instagram.com/lemos.tree/" target="_blank" rel="noopener noreferrer" class="footer-ig">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-        <span>@lemos.tree</span>
-    </a>
-    <p>© 2026 LemosTree. Hak cipta dilindungi.</p>
+    <div class="footer-inner">
+        <a href="https://www.instagram.com/lemos.tree/" target="_blank" rel="noopener noreferrer" class="footer-ig">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>@lemos.tree</span>
+        </a>
+        <p>© 2022 LemosTree.</p>
+    </div>
 </footer>
 
 <script>
+    // Fallback berjenjang foto profil: profile.jpg -> profile.png -> SVG Inisial
+    function handleProfileFallback(img) {
+        const step = Number(img.dataset.fallbackStep || 0);
+        if (step === 0) {
+            img.dataset.fallbackStep = '1';
+            img.src = 'profile.png';
+        } else {
+            img.onerror = null;
+            img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232F3E46'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23EAE0C8' font-family='Inter,sans-serif' font-size='26' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E";
+        }
+    }
+
+    // --- GENERATE KOLASE FOTO SECARA EFISIEN ---
     document.addEventListener('DOMContentLoaded', () => {
-        // --- SCRIPT UNTUK GENERATE FOTO DARI FOLDER "background png" ---
-        const totalPhotos = 61; 
-        const tracksCount = 4;  
+        const totalPhotos = 61;
+        const tracksCount = 4;
         const photoContainer = document.getElementById('photoContainer');
-        const speedClasses = ['track-fast', 'track-slow', 'track-medium', 'track-v-slow'];
-        
-        let photoHTMLs = Array.from({ length: tracksCount }, () => []);
+        const trackBuckets = Array.from({ length: tracksCount }, () => []);
 
         for (let i = 1; i <= totalPhotos; i++) {
-            const imgHTML = `<img src="background png/${i}.webp" alt="BG ${i}" onerror="this.style.display='none'">`;
-            photoHTMLs[i % tracksCount].push(imgHTML);
+            trackBuckets[i % tracksCount].push(i);
         }
 
-        photoHTMLs.forEach((trackPhotos, index) => {
+        const fragment = document.createDocumentFragment();
+
+        trackBuckets.forEach((indices, trackIdx) => {
             const trackDiv = document.createElement('div');
-            trackDiv.className = `slider-track ${speedClasses[index]}`;
-            
-            const trackContent = trackPhotos.join('');
-            trackDiv.innerHTML = trackContent + trackContent; 
-            
-            photoContainer.appendChild(trackDiv);
+            trackDiv.className = `slider-track track-${trackIdx + 1}`;
+
+            const doubled = indices.concat(indices);
+            doubled.forEach((photoNum) => {
+                const img = document.createElement('img');
+                img.src = `background png/${photoNum}.webp`;
+                img.alt = '';
+                img.decoding = 'async';
+                img.loading = 'lazy';
+                img.onerror = function () { this.remove(); };
+                trackDiv.appendChild(img);
+            });
+
+            fragment.appendChild(trackDiv);
         });
+
+        photoContainer.appendChild(fragment);
     });
 
-    // --- MENU PILIH MUSIK DI KIRI BAWAH ---
+    // --- MENU PILIH MUSIK ---
     const musicMenu = document.getElementById('musicMenu');
+    const musicFab = document.getElementById('musicFab');
     const musicWidget = document.getElementById('musicWidget');
 
-    function toggleMusicMenu() {
-        musicMenu.classList.toggle('open');
+    function toggleMusicMenu(e) {
+        if (e) e.stopPropagation();
+        const isOpen = musicMenu.classList.toggle('open');
+        musicFab.classList.toggle('active', isOpen);
     }
 
     document.addEventListener('click', (e) => {
         if (!musicWidget.contains(e.target)) {
             musicMenu.classList.remove('open');
+            musicFab.classList.remove('active');
         }
     });
 
-    // Katalog musik dengan timing presisi per ketukan vokal
+    // --- KATALOG MUSIK & CHOREOGRAPHY TEMA WARNA ---
     const musicCatalog = {
         idontwanabeyoueneymore: {
             title: 'idontwanabeyoueneymore.js',
             audioSrc: 'idontwanabeyoueneymore.mpeg',
+            estimatedDuration: 28,
+            bpm: 85,
             totalLines: 11,
             cues: [
                 {
                     time: 0.1, lineIdx: 0, speed: 55, zoom: 2.25, rotX: 5, rotY: -7, rotZ: -1.5,
-                    glowColor: 'rgba(255, 34, 34, 0.16)',
+                    accentHex: '#ff4757', glowColor: 'rgba(255, 71, 87, 0.24)', ring: true,
                     tokens: [
                         { text: 'if', cls: 'kw' },
                         { text: ' (', cls: 'op' },
-                        { text: '"I love you"', cls: 'str' }
+                        { text: '"I love you"', cls: 'str word-bloom', isWholeWord: true }
                     ]
                 },
                 {
                     time: 2.1, lineIdx: 0, speed: 65, zoom: 2.1, rotX: 3, rotY: 5, rotZ: 1.0,
-                    tokens: [
-                        { text: ' == promise) {', cls: 'op' }
-                    ]
+                    accentHex: '#ffa502', glowColor: 'rgba(255, 165, 2, 0.2)',
+                    tokens: [{ text: ' === promise) {', cls: 'op' }]
                 },
                 {
-                    time: 4.2, lineIdx: 1, speed: 60, zoom: 2.0, rotX: 2, rotY: -4, rotZ: -1.0,
+                    time: 4.2, lineIdx: 1, speed: 60, zoom: 2.12, rotX: 2, rotY: -5, rotZ: -1.2,
+                    accentHex: '#ff4757', glowColor: 'rgba(255, 50, 70, 0.26)', shake: true,
                     tokens: [
                         { text: '  wouldYou.', cls: 'op' },
-                        { text: 'break', cls: 'fn' },
+                        { text: 'break', cls: 'fn word-shatter', isWholeWord: true },
                         { text: '(it);', cls: 'op' }
                     ]
                 },
                 {
                     time: 5.9, lineIdx: 2, speed: 30, zoom: 1.75, rotX: 0, rotY: 0, rotZ: 0,
+                    accentHex: '#ff4757',
                     tokens: [{ text: '}', cls: 'op' }]
                 },
                 {
-                    time: 6.2, lineIdx: 4, speed: 55, zoom: 2.05, rotX: 6, rotY: -6, rotZ: -1.2,
+                    time: 6.2, lineIdx: 4, speed: 55, zoom: 2.08, rotX: 6, rotY: -6, rotZ: -1.2,
+                    accentHex: '#70a1ff', glowColor: 'rgba(112, 161, 255, 0.22)',
                     tokens: [
                         { text: 'if', cls: 'kw' },
                         { text: ' (you.', cls: 'op' },
@@ -716,7 +1336,8 @@
                     ]
                 },
                 {
-                    time: 8.1, lineIdx: 5, speed: 55, zoom: 2.2, rotX: 7, rotY: 6, rotZ: 1.4,
+                    time: 8.1, lineIdx: 5, speed: 55, zoom: 2.24, rotX: 7, rotY: 6, rotZ: 1.4,
+                    accentHex: '#70a1ff', glowColor: 'rgba(112, 161, 255, 0.28)', ring: true,
                     tokens: [
                         { text: '  ', cls: 'op' },
                         { text: 'tell', cls: 'fn-alt' },
@@ -725,7 +1346,8 @@
                     ]
                 },
                 {
-                    time: 10.0, lineIdx: 5, speed: 55, zoom: 1.95, rotX: 4, rotY: -4, rotZ: -0.8,
+                    time: 10.0, lineIdx: 5, speed: 55, zoom: 1.98, rotX: 4, rotY: -4, rotZ: -0.8,
+                    accentHex: '#ffbe76', glowColor: 'rgba(255, 190, 118, 0.2)',
                     tokens: [
                         { text: ', what.', cls: 'op' },
                         { text: 'youKnow', cls: 'prop-alt' },
@@ -734,17 +1356,18 @@
                 },
                 {
                     time: 11.3, lineIdx: 6, speed: 25, zoom: 1.8, rotX: 2, rotY: 0, rotZ: 0,
+                    accentHex: '#70a1ff',
                     tokens: [{ text: '}', cls: 'op' }]
                 },
                 {
-                    time: 11.6, lineIdx: 8, speed: 65, zoom: 1.85, rotX: 10, rotY: -5, rotZ: -1.2,
+                    time: 11.6, lineIdx: 8, speed: 65, zoom: 1.88, rotX: 10, rotY: -5, rotZ: -1.2,
+                    accentHex: '#a4b0be', glowColor: 'rgba(164, 176, 190, 0.2)', ring: true,
                     echoEffect: "// she's heard before",
-                    tokens: [
-                        { text: '// she\'s heard before', cls: 'comment' }
-                    ]
+                    tokens: [{ text: "// she's heard before", cls: 'comment' }]
                 },
                 {
-                    time: 17.3, lineIdx: 10, speed: 125, zoom: 2.25, rotX: 4, rotY: -4, rotZ: -1.0,
+                    time: 17.3, lineIdx: 10, speed: 125, zoom: 2.28, rotX: 4, rotY: -4, rotZ: -1.0,
+                    accentHex: '#ff4757', glowColor: 'rgba(255, 71, 87, 0.28)', ring: true,
                     tokens: [
                         { text: 'I.', cls: 'op' },
                         { text: 'dontWannaBe', cls: 'fn-alt' },
@@ -752,10 +1375,11 @@
                     ]
                 },
                 {
-                    time: 24.5, lineIdx: 10, speed: 95, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0,
+                    time: 24.5, lineIdx: 10, speed: 95, zoom: 1.92, rotX: 0, rotY: 0, rotZ: 0,
+                    accentHex: '#ffa502', glowColor: 'rgba(255, 165, 2, 0.26)', ring: true,
                     finalZoomOut: true,
                     tokens: [
-                        { text: '"anymore"', cls: 'str' },
+                        { text: '"anymore"', cls: 'str word-bloom', isWholeWord: true },
                         { text: ');', cls: 'op' }
                     ]
                 }
@@ -764,21 +1388,18 @@
         thecure: {
             title: 'the_cure.js',
             audioSrc: 'the cure.mp3',
+            estimatedDuration: 36,
+            bpm: 118,
             totalLines: 13,
             cues: [
-                // 00:00.2 - Intro nada panjang sebelum beat masuk
                 {
-                    time: 0.2, lineIdx: 0, speed: 65, zoom: 1.75, rotX: 2, rotY: -3, rotZ: -0.8,
-                    glowColor: 'rgba(255, 71, 87, 0.22)',
-                    tokens: [
-                        { text: '// diagnosing system...', cls: 'comment' }
-                    ]
+                    time: 0.2, lineIdx: 0, speed: 65, zoom: 1.78, rotX: 2, rotY: -3, rotZ: -0.8,
+                    accentHex: '#ff4757', glowColor: 'rgba(255, 71, 87, 0.2)',
+                    tokens: [{ text: '// diagnosing system...', cls: 'comment' }]
                 },
-                // 00:04.2 - Beat Drop! "And my head is full of poison,"
                 {
-                    time: 6.8, lineIdx: 2, speed: 46, zoom: 2.25, rotX: 6, rotY: -7, rotZ: -1.6,
-                    shake: true,
-                    glowColor: 'rgba(0, 245, 212, 0.2)',
+                    time: 6.8, lineIdx: 2, speed: 46, zoom: 2.28, rotX: 6, rotY: -7, rotZ: -1.6,
+                    shake: true, accentHex: '#00f5d4', glowColor: 'rgba(0, 245, 212, 0.26)',
                     tokens: [
                         { text: 'let', cls: 'kw' },
                         { text: ' head = ', cls: 'op' },
@@ -786,9 +1407,9 @@
                         { text: ';', cls: 'op' }
                     ]
                 },
-                // 00:07.6 - "and my heart is full of doubt"
                 {
-                    time: 10.0, lineIdx: 3, speed: 46, zoom: 2.15, rotX: 4, rotY: 6, rotZ: 1.3,
+                    time: 10.0, lineIdx: 3, speed: 46, zoom: 2.16, rotX: 4, rotY: 6, rotZ: 1.3,
+                    accentHex: '#ffa502', glowColor: 'rgba(255, 165, 2, 0.22)', ring: true,
                     tokens: [
                         { text: 'let', cls: 'kw' },
                         { text: ' heart = ', cls: 'op' },
@@ -796,11 +1417,9 @@
                         { text: ';', cls: 'op' }
                     ]
                 },
-                // 00:11.0 - "I got toxins in my bloodstream,"
                 {
-                    time: 12.3, lineIdx: 5, speed: 44, zoom: 2.2, rotX: 7, rotY: -6, rotZ: -1.2,
-                    shake: true,
-                    glowColor: 'rgba(0, 245, 212, 0.24)',
+                    time: 12.3, lineIdx: 5, speed: 44, zoom: 2.24, rotX: 7, rotY: -6, rotZ: -1.2,
+                    shake: true, accentHex: '#00f5d4', glowColor: 'rgba(0, 245, 212, 0.28)',
                     tokens: [
                         { text: 'bloodstream.', cls: 'op' },
                         { text: 'inject', cls: 'fn' },
@@ -809,63 +1428,59 @@
                         { text: ');', cls: 'op' }
                     ]
                 },
-                // 00:14.4 - "you tried hard to suck 'em out"
                 {
-                    time: 15.7, lineIdx: 6, speed: 44, zoom: 2.05, rotX: 3, rotY: 5, rotZ: 1.0,
+                    time: 15.7, lineIdx: 6, speed: 44, zoom: 2.06, rotX: 3, rotY: 5, rotZ: 1.0,
+                    accentHex: '#ffbe76', glowColor: 'rgba(255, 190, 118, 0.22)',
                     tokens: [
                         { text: 'you.', cls: 'op' },
                         { text: 'triedHardTo', cls: 'fn-alt' },
                         { text: '(suckEmOut);', cls: 'op' }
                     ]
                 },
-                // 00:17.7 - "And it feels like medication,"
                 {
-                    time: 20.0, lineIdx: 8, speed: 46, zoom: 2.15, rotX: 6, rotY: -5, rotZ: -1.1,
-                    glowColor: 'rgba(112, 161, 255, 0.24)',
+                    time: 20.0, lineIdx: 8, speed: 46, zoom: 2.18, rotX: 6, rotY: -5, rotZ: -1.1,
+                    accentHex: '#70a1ff', glowColor: 'rgba(112, 161, 255, 0.26)', ring: true,
                     tokens: [
                         { text: 'if', cls: 'kw' },
-                        { text: ' (feelsLike == ', cls: 'op' },
+                        { text: ' (feelsLike === ', cls: 'op' },
                         { text: '"medication"', cls: 'med' },
                         { text: ') {', cls: 'op' }
                     ]
                 },
-                // 00:21.0 - "and it's good for me, I'm sure"
                 {
-                    time: 23.0, lineIdx: 9, speed: 46, zoom: 2.05, rotX: 4, rotY: 5, rotZ: 0.9,
+                    time: 23.0, lineIdx: 9, speed: 46, zoom: 2.06, rotX: 4, rotY: 5, rotZ: 0.9,
+                    accentHex: '#70a1ff', glowColor: 'rgba(112, 161, 255, 0.24)',
                     tokens: [
                         { text: '  ', cls: 'op' },
                         { text: 'return', cls: 'kw' },
                         { text: ' goodForMe(sure);', cls: 'med' }
                     ]
                 },
-                // 00:23.8 - tutup kurung }
                 {
                     time: 26.8, lineIdx: 10, speed: 25, zoom: 1.85, rotX: 2, rotY: 0, rotZ: 0,
+                    accentHex: '#70a1ff',
                     tokens: [{ text: '}', cls: 'op' }]
                 },
-                // 00:24.3 - "But it don't matter how your love feels anymore"
                 {
-                    time: 27.3, lineIdx: 11, speed: 44, zoom: 2.2, rotX: 8, rotY: -6, rotZ: -1.3,
-                    shake: true,
-                    glowColor: 'rgba(255, 34, 34, 0.25)',
+                    time: 27.3, lineIdx: 11, speed: 44, zoom: 2.22, rotX: 8, rotY: -6, rotZ: -1.3,
+                    shake: true, accentHex: '#ff4757', glowColor: 'rgba(255, 34, 60, 0.28)',
                     echoEffect: 'ignore(yourLove.feelsAnymore);',
                     tokens: [
-                        { text: 'ignore', cls: 'fn' },
+                        { text: 'ignore', cls: 'fn word-shatter', isWholeWord: true },
                         { text: '(yourLove.', cls: 'op' },
                         { text: 'feelsAnymore', cls: 'prop' },
                         { text: ');', cls: 'op' }
                     ]
                 },
-                // 00:28.8 - "It will never be the cure" + zoom-out akhir
                 {
-                    time: 32.0, lineIdx: 12, speed: 52, zoom: 2.1, rotX: 0, rotY: 0, rotZ: 0,
-                    shake: true,
+                    time: 32.0, lineIdx: 12, speed: 52, zoom: 2.12, rotX: 0, rotY: 0, rotZ: 0,
+                    shake: true, accentHex: '#ff4757', glowColor: 'rgba(255, 71, 87, 0.3)',
                     finalZoomOut: true,
                     tokens: [
                         { text: 'it.', cls: 'op' },
                         { text: 'neverBe', cls: 'kw glitch-word', isWholeWord: true },
                         { text: '(', cls: 'op' },
-                        { text: '"the cure"', cls: 'str' },
+                        { text: '"the cure"', cls: 'str word-bloom', isWholeWord: true },
                         { text: ');', cls: 'op' }
                     ]
                 }
@@ -873,31 +1488,190 @@
         }
     };
 
-    // --- SCRIPT ANIMASI KAMERA 3D & LIRIK KODE ---
+    // --- DOM REFERENCES ---
+    const popup = document.getElementById('popupAnimasi');
+    const popupBox = document.getElementById('popupBox');
     const editor = document.getElementById('editor');
     const cameraRig = document.getElementById('cameraRig');
     const audio = document.getElementById('audioPlayer');
-    const popupSongTitle = document.getElementById('popupSongTitle');
     const ambientGlow = document.getElementById('ambientGlow');
-    const popupBox = document.getElementById('popupBox');
+    const audioNotice = document.getElementById('audioNotice');
+    const fxCanvas = document.getElementById('fxCanvas');
+    const ctx = fxCanvas.getContext('2d');
 
+    // --- STATE ENGINE ---
+    let currentTrackKey = 'idontwanabeyoueneymore';
     let currentSong = musicCatalog.idontwanabeyoueneymore;
+    let timelineChars = [];
+    let timelineCues = [];
     let activeCueIndex = -1;
-    let timeouts = [];
     let isFinalZoomOut = false;
     let isPopupOpen = false;
+    let rafId = null;
+
+    // Fallback clock ketika file audio lokal belum ada
+    let isFallbackMode = false;
+    let isFallbackPaused = false;
+    let fallbackStartTime = 0;
+    let fallbackPausedElapsed = 0;
+
+    // Kamera 3D + Mouse Parallax + Keystroke Recoil
+    let cursorEl = null;
     let camCurrent = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
     let camTarget  = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
+    let camRecoil = 0;
+    let mouseTilt = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
+    // Canvas FX: Partikel Ambient, Sparks Ketikan, & Shockwave
+    let canvasW = 960;
+    let canvasH = 580;
+    let currentAccentHex = '#ff4757';
+    let beatEnergy = 0;
+    let ambientParticles = [];
+    let sparks = [];
+    let shockwaves = [];
+
+    function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return {
+            r: (num >> 16) & 255,
+            g: (num >> 8) & 255,
+            b: num & 255
+        };
+    }
+
+    function resizeFxCanvas() {
+        const rect = popupBox.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = rect.width;
+        canvasH = rect.height;
+        fxCanvas.width = canvasW * dpr;
+        fxCanvas.height = canvasH * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', () => {
+        if (isPopupOpen) resizeFxCanvas();
+    });
+
+    // Mouse Parallax Halus di atas Modal 3D
+    popupBox.addEventListener('mousemove', (e) => {
+        const rect = popupBox.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        mouseTilt.targetY = nx * 4.2;
+        mouseTilt.targetX = -ny * 3.2;
+    });
+
+    popupBox.addEventListener('mouseleave', () => {
+        mouseTilt.targetX = 0;
+        mouseTilt.targetY = 0;
+    });
+
+    function initAmbientParticles() {
+        ambientParticles = Array.from({ length: 34 }, () => ({
+            x: Math.random() * canvasW,
+            y: Math.random() * canvasH,
+            r: Math.random() * 2.1 + 0.6,
+            vy: -(Math.random() * 0.35 + 0.12),
+            vx: (Math.random() - 0.5) * 0.24,
+            alpha: Math.random() * 0.45 + 0.12,
+            phase: Math.random() * Math.PI * 2
+        }));
+        sparks = [];
+        shockwaves = [];
+    }
+
+    function spawnKeystrokeSparks(hex) {
+        const cx = canvasW * 0.5 + (Math.random() - 0.5) * 30;
+        const cy = canvasH * 0.5 + (Math.random() - 0.5) * 16;
+        for (let i = 0; i < 4; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 2.6 + 0.9;
+            sparks.push({
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 0.6,
+                life: 1,
+                decay: Math.random() * 0.035 + 0.028,
+                size: Math.random() * 2.2 + 1.1,
+                hex
+            });
+        }
+    }
+
+    function spawnShockwave(hex, strong) {
+        shockwaves.push({
+            x: canvasW * 0.5,
+            y: canvasH * 0.5,
+            r: 24,
+            maxR: strong ? Math.max(canvasW, canvasH) * 0.62 : 260,
+            alpha: strong ? 0.55 : 0.32,
+            lineWidth: strong ? 2.5 : 1.5,
+            hex
+        });
+    }
+
+    function getCurrentElapsed(now) {
+        if (isFallbackMode) {
+            return isFallbackPaused
+                ? fallbackPausedElapsed
+                : fallbackPausedElapsed + (now - fallbackStartTime) / 1000;
+        }
+        return audio.currentTime || 0;
+    }
+
+    function isCurrentlyPlaying() {
+        return isFallbackMode ? !isFallbackPaused : !audio.paused;
+    }
+
+    // Hitung target posisi kamera dengan offsetLeft/offsetTop (0% reflow 3D!)
+    function refreshCameraTargetFromCursor() {
+        if (!cursorEl || isFinalZoomOut || !cursorEl.parentElement) return;
+        const lineRow = cursorEl.closest('.code-line');
+        const contentSpan = cursorEl.parentElement;
+        if (!lineRow || !contentSpan) return;
+
+        const cursorX = lineRow.offsetLeft + contentSpan.offsetLeft + cursorEl.offsetLeft;
+        const cursorY = lineRow.offsetTop + contentSpan.offsetTop + cursorEl.offsetTop + (cursorEl.offsetHeight * 0.5);
+
+        camTarget.x = -(cursorX - editor.offsetWidth * 0.5);
+        camTarget.y = -(cursorY - editor.offsetHeight * 0.5);
+    }
+
+    // Pre-build seluruh token lirik secara deterministik
     function initEditor() {
         editor.innerHTML = '';
-        timeouts.forEach(clearTimeout);
-        timeouts = [];
+        editor.classList.remove('finale-reveal');
+        timelineChars = [];
+        timelineCues = [];
         activeCueIndex = -1;
         isFinalZoomOut = false;
+        camRecoil = 0;
+        beatEnergy = 0;
+
+        isFallbackMode = false;
+        isFallbackPaused = false;
+        fallbackStartTime = 0;
+        fallbackPausedElapsed = 0;
+
+        audioNotice.classList.remove('visible');
+
+        currentAccentHex = '#ff4757';
+        popupBox.style.setProperty('--cue-accent', '#ff4757');
+        popupBox.style.setProperty('--cue-glow', 'rgba(255, 71, 87, 0.24)');
+
         camCurrent = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
         camTarget  = { x: 0, y: 90, zoom: 1.9, rotX: 0, rotY: 0, rotZ: 0 };
-        ambientGlow.style.background = 'radial-gradient(circle, rgba(255, 34, 34, 0.16) 0%, transparent 70%)';
+
+        cursorEl = document.createElement('span');
+        cursorEl.className = 'cursor';
+
+        const fragment = document.createDocumentFragment();
+        const contentMap = [];
 
         for (let i = 0; i < currentSong.totalLines; i++) {
             const lineDiv = document.createElement('div');
@@ -914,189 +1688,427 @@
 
             lineDiv.appendChild(numSpan);
             lineDiv.appendChild(contentSpan);
-            editor.appendChild(lineDiv);
+            fragment.appendChild(lineDiv);
+            contentMap.push(contentSpan);
         }
-    }
 
-    function setActiveLineHighlight(lineIdx) {
-        document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active-line'));
-        const row = document.getElementById(`line-row-${lineIdx}`);
-        if (row) row.classList.add('active-line');
-    }
-
-    function moveCursorTo(contentEl) {
-        const existingCursor = document.querySelector('.cursor');
-        if (existingCursor) existingCursor.remove();
-        const cursor = document.createElement('span');
-        cursor.className = 'cursor';
-        contentEl.appendChild(cursor);
-    }
-
-    function triggerEchoEffect(contentEl, text) {
-        for (let i = 1; i <= 5; i++) {
-            const ghost = document.createElement('div');
-            ghost.className = 'echo-ghost';
-            ghost.textContent = text;
-            ghost.style.top = '0px';
-            ghost.style.opacity = `${0.42 - i * 0.065}`;
-            ghost.style.transform = `translateY(0px) translateZ(${-i * 18}px)`;
-            contentEl.appendChild(ghost);
-
-            requestAnimationFrame(() => {
-                ghost.style.transform = `translateY(${-i * 22}px) translateZ(${-i * 18}px)`;
+        // Susun semua karakter beserta timestamp kemunculannya
+        currentSong.cues.forEach((cue, cueIdx) => {
+            const targetContent = contentMap[cue.lineIdx];
+            const items = [];
+            cue.tokens.forEach((token) => {
+                if (token.isWholeWord) {
+                    items.push({ text: token.text, cls: token.cls, isWholeWord: true });
+                } else {
+                    for (const ch of token.text) {
+                        items.push({ text: ch, cls: token.cls, isWholeWord: false });
+                    }
+                }
             });
 
-            timeouts.push(setTimeout(() => {
-                ghost.style.opacity = '0';
-            }, 3600));
-        }
-    }
-
-    function playCue(cue) {
-        const contentEl = document.getElementById(`content-${cue.lineIdx}`);
-        if (!contentEl) return;
-
-        setActiveLineHighlight(cue.lineIdx);
-        moveCursorTo(contentEl);
-
-        camTarget.zoom = cue.zoom;
-        camTarget.rotX = cue.rotX;
-        camTarget.rotY = cue.rotY;
-        camTarget.rotZ = cue.rotZ;
-
-        if (cue.glowColor) {
-            ambientGlow.style.background = `radial-gradient(circle, ${cue.glowColor} 0%, transparent 70%)`;
-        }
-
-        if (cue.shake) {
-            popupBox.classList.remove('shake');
-            void popupBox.offsetWidth;
-            popupBox.classList.add('shake');
-        }
-
-        ambientGlow.style.transform = 'translate(-50%, -50%) scale(1.3)';
-        setTimeout(() => {
-            ambientGlow.style.transform = 'translate(-50%, -50%) scale(1)';
-        }, 250);
-
-        let charQueue = [];
-        cue.tokens.forEach(token => {
-            if (token.isWholeWord) {
-                charQueue.push({ word: token.text, cls: token.cls, isWholeWord: true });
-            } else {
-                for (let char of token.text) {
-                    charQueue.push({ char, cls: token.cls });
-                }
-            }
-        });
-
-        let delay = 0;
-        charQueue.forEach((entry, i) => {
-            const t = setTimeout(() => {
+            const stepSec = (cue.speed || 50) / 1000;
+            items.forEach((item, k) => {
                 const span = document.createElement('span');
-                span.className = entry.isWholeWord ? entry.cls : `${entry.cls} char-anim`;
-                span.textContent = entry.isWholeWord ? entry.word : entry.char;
-                const cursor = contentEl.querySelector('.cursor');
-                contentEl.insertBefore(span, cursor);
+                span.className = item.isWholeWord ? `char-token ${item.cls}` : `char-token ${item.cls} char-anim`;
+                span.textContent = item.text;
+                span.style.display = 'none';
+                targetContent.appendChild(span);
 
-                if (i === charQueue.length - 1) {
-                    if (cue.echoEffect) {
-                        triggerEchoEffect(contentEl, cue.echoEffect);
-                        camTarget.zoom = 1.65;
-                        camTarget.rotX = 11;
-                    }
-                    if (cue.finalZoomOut) {
-                        timeouts.push(setTimeout(() => {
-                            isFinalZoomOut = true;
-                            camTarget = { x: 0, y: 0, zoom: 0.92, rotX: 0, rotY: 0, rotZ: 0 };
-                        }, 850));
-                    }
+                timelineChars.push({
+                    el: span,
+                    appearTime: cue.time + k * stepSec,
+                    lineIdx: cue.lineIdx,
+                    shown: false,
+                    hex: cue.accentHex || '#ff4757'
+                });
+            });
+
+            const endTime = items.length > 0
+                ? cue.time + (items.length - 1) * stepSec
+                : cue.time;
+
+            timelineCues.push({
+                ...cue,
+                cueIdx,
+                endTime,
+                echoTriggered: false,
+                echoFaded: false,
+                echoEls: []
+            });
+        });
+
+        editor.appendChild(fragment);
+        resizeFxCanvas();
+        initAmbientParticles();
+    }
+
+    function spawnEchoGhosts(cueObj) {
+        const contentEl = document.getElementById(`content-${cueObj.lineIdx}`);
+        if (!contentEl) return;
+        cueObj.echoEls.forEach((el) => el.remove());
+        cueObj.echoEls = [];
+
+        for (let i = 1; i <= 6; i++) {
+            const ghost = document.createElement('div');
+            ghost.className = 'echo-ghost';
+            ghost.textContent = cueObj.echoEffect;
+            ghost.style.opacity = `${0.46 - i * 0.065}`;
+            ghost.style.transform = `translateY(0px) translateZ(${-i * 20}px)`;
+            contentEl.appendChild(ghost);
+            cueObj.echoEls.push(ghost);
+
+            requestAnimationFrame(() => {
+                ghost.style.transform = `translateY(${-i * 23}px) translateZ(${-i * 22}px) scale(${1 - i * 0.025})`;
+            });
+        }
+    }
+
+    function syncTimeline(elapsed, isScrubbing) {
+        // 1. Cari cue aktif terakhir pada detik ini
+        let latestIdx = -1;
+        let zoomOutReached = false;
+
+        for (let i = 0; i < timelineCues.length; i++) {
+            const c = timelineCues[i];
+            if (elapsed >= c.time) latestIdx = i;
+            if (c.finalZoomOut && elapsed >= c.endTime + 0.85) {
+                zoomOutReached = true;
+            }
+        }
+
+        // 2. Sinkronisasi tiap karakter
+        let charChanged = false;
+        for (let i = 0; i < timelineChars.length; i++) {
+            const ch = timelineChars[i];
+            const shouldShow = elapsed >= ch.appearTime;
+            if (shouldShow && !ch.shown) {
+                ch.shown = true;
+                ch.el.style.display = 'inline-block';
+                charChanged = true;
+
+                if (!isScrubbing && (elapsed - ch.appearTime) < 0.14) {
+                    spawnKeystrokeSparks(ch.hex);
+                    camRecoil = Math.min(0.032, camRecoil + 0.008);
                 }
-            }, delay);
-            timeouts.push(t);
-            delay += cue.speed;
+            } else if (!shouldShow && ch.shown) {
+                ch.shown = false;
+                ch.el.style.display = 'none';
+                charChanged = true;
+            }
+        }
+
+        // 3. Transisi Cue Baru (Tema warna, rotasi kamera, guncangan beat, shockwave)
+        let cueChanged = false;
+        if (latestIdx !== activeCueIndex) {
+            const movingForward = latestIdx > activeCueIndex;
+            activeCueIndex = latestIdx;
+            cueChanged = true;
+
+            if (activeCueIndex >= 0) {
+                const cue = timelineCues[activeCueIndex];
+                currentAccentHex = cue.accentHex || '#ff4757';
+                popupBox.style.setProperty('--cue-accent', currentAccentHex);
+                if (cue.glowColor) {
+                    popupBox.style.setProperty('--cue-glow', cue.glowColor);
+                }
+
+                if (!zoomOutReached) {
+                    camTarget.zoom = cue.zoom;
+                    camTarget.rotX = cue.rotX;
+                    camTarget.rotY = cue.rotY;
+                    camTarget.rotZ = cue.rotZ;
+                }
+
+                if (movingForward && !isScrubbing) {
+                    if (cue.shake) {
+                        popupBox.classList.remove('shake');
+                        void popupBox.offsetWidth;
+                        popupBox.classList.add('shake');
+                        spawnShockwave(currentAccentHex, true);
+                        beatEnergy = 1.0;
+                    } else if (cue.ring) {
+                        spawnShockwave(currentAccentHex, false);
+                        beatEnergy = Math.max(beatEnergy, 0.65);
+                    } else {
+                        beatEnergy = Math.max(beatEnergy, 0.35);
+                    }
+
+                    ambientGlow.style.transform = 'translate(-50%, -50%) scale(1.32)';
+                    setTimeout(() => {
+                        if (isPopupOpen) ambientGlow.style.transform = 'translate(-50%, -50%) scale(1)';
+                    }, 260);
+                }
+            }
+        }
+
+        // 4. Efek Echo 3D Bertingkat
+        for (let i = 0; i < timelineCues.length; i++) {
+            const c = timelineCues[i];
+            if (!c.echoEffect) continue;
+
+            const shouldEcho = elapsed >= c.endTime;
+            const shouldFade = elapsed >= c.endTime + 3.5;
+
+            if (shouldEcho && !c.echoTriggered) {
+                c.echoTriggered = true;
+                c.echoFaded = false;
+                spawnEchoGhosts(c);
+            } else if (!shouldEcho && c.echoTriggered) {
+                c.echoTriggered = false;
+                c.echoFaded = false;
+                c.echoEls.forEach((el) => el.remove());
+                c.echoEls = [];
+            }
+
+            if (c.echoTriggered && shouldFade && !c.echoFaded) {
+                c.echoFaded = true;
+                c.echoEls.forEach((el) => { el.style.opacity = '0'; });
+            }
+
+            if (shouldEcho && activeCueIndex === i && !zoomOutReached) {
+                camTarget.zoom = 1.65;
+                camTarget.rotX = 11;
+            }
+        }
+
+        // 5. Finale Zoom-Out Reveal
+        if (zoomOutReached !== isFinalZoomOut) {
+            isFinalZoomOut = zoomOutReached;
+            if (isFinalZoomOut) {
+                editor.classList.add('finale-reveal');
+                camTarget = { x: 0, y: 0, zoom: 0.92, rotX: 0, rotY: 0, rotZ: 0 };
+                if (!isScrubbing) spawnShockwave(currentAccentHex, true);
+            } else {
+                editor.classList.remove('finale-reveal');
+                if (activeCueIndex >= 0) {
+                    const cue = timelineCues[activeCueIndex];
+                    camTarget.zoom = cue.zoom;
+                    camTarget.rotX = cue.rotX;
+                    camTarget.rotY = cue.rotY;
+                    camTarget.rotZ = cue.rotZ;
+                }
+            }
+            cueChanged = true;
+        }
+
+        // 6. Posisi Kursor & Depth-of-Field Baris Aktif
+        if (activeCueIndex >= 0 && (charChanged || cueChanged)) {
+            const activeLineIdx = timelineCues[activeCueIndex].lineIdx;
+
+            for (let i = 0; i < currentSong.totalLines; i++) {
+                const row = document.getElementById(`line-row-${i}`);
+                if (!row) continue;
+                row.classList.toggle('active-line', i === activeLineIdx && !isFinalZoomOut);
+                row.classList.toggle('past-line', i < activeLineIdx && !isFinalZoomOut);
+            }
+
+            const contentEl = document.getElementById(`content-${activeLineIdx}`);
+            if (contentEl) {
+                const tokens = contentEl.querySelectorAll('.char-token');
+                let lastShown = null;
+                for (let k = 0; k < tokens.length; k++) {
+                    if (tokens[k].style.display !== 'none') lastShown = tokens[k];
+                }
+
+                if (lastShown) {
+                    if (lastShown.nextSibling !== cursorEl) {
+                        lastShown.after(cursorEl);
+                    }
+                } else if (contentEl.firstChild !== cursorEl) {
+                    contentEl.prepend(cursorEl);
+                }
+
+                refreshCameraTargetFromCursor();
+            }
+        }
+    }
+
+    // --- RENDER CANVAS BOKEH, SPARKS & SHOCKWAVE ---
+    function renderCanvasFX(now, playing) {
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        const rgb = hexToRgb(currentAccentHex);
+
+        beatEnergy *= 0.94;
+        camRecoil *= 0.86;
+
+        // 1. Floating 3D Ambient Dust / Bokeh
+        const speedBoost = 1 + beatEnergy * 2.8;
+        for (let i = 0; i < ambientParticles.length; i++) {
+            const p = ambientParticles[i];
+            if (playing) {
+                p.y += p.vy * speedBoost;
+                p.x += p.vx + Math.sin(now * 0.001 + p.phase) * 0.15;
+            }
+            if (p.y < -10) { p.y = canvasH + 10; p.x = Math.random() * canvasW; }
+            if (p.x < -10) p.x = canvasW + 10;
+            if (p.x > canvasW + 10) p.x = -10;
+
+            const pulseAlpha = p.alpha * (0.75 + 0.25 * Math.sin(now * 0.0025 + p.phase)) + beatEnergy * 0.15;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${Math.min(0.85, pulseAlpha)})`;
+            ctx.fill();
+        }
+
+        // 2. Shockwave Rings saat Beat Drop
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.r += (sw.maxR - sw.r) * 0.075 + 2.2;
+            sw.alpha *= 0.935;
+            if (sw.alpha <= 0.015 || sw.r >= sw.maxR) {
+                shockwaves.splice(i, 1);
+                continue;
+            }
+            const swRgb = hexToRgb(sw.hex);
+            ctx.beginPath();
+            ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${swRgb.r}, ${swRgb.g}, ${swRgb.b}, ${sw.alpha})`;
+            ctx.lineWidth = sw.lineWidth;
+            ctx.stroke();
+        }
+
+        // 3. Keystroke Laser Micro-Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vy += 0.06;
+            sp.life -= sp.decay;
+            if (sp.life <= 0) {
+                sparks.splice(i, 1);
+                continue;
+            }
+            const spRgb = hexToRgb(sp.hex);
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${spRgb.r}, ${spRgb.g}, ${spRgb.b}, ${sp.life})`;
+            ctx.fill();
+        }
+    }
+
+    // --- LOOP UTAMA TERPADU (HANYA BERJALAN SAAT MODAL TERBUKA) ---
+    function animationTick(now) {
+        if (!isPopupOpen) {
+            rafId = null;
+            return;
+        }
+
+        const elapsed = getCurrentElapsed(now);
+        const playing = isCurrentlyPlaying();
+
+        // Update karakter, efek lirik, & target kamera
+        syncTimeline(elapsed, false);
+
+        // Render efek partikel, sparks, & shockwave
+        renderCanvasFX(now, playing);
+
+        // Interpolasi halus kamera 3D + Breathing Handheld Float + Mouse Parallax
+        const ease = isFinalZoomOut ? 0.045 : 0.11;
+        camCurrent.x += (camTarget.x - camCurrent.x) * ease;
+        camCurrent.y += (camTarget.y - camCurrent.y) * ease;
+        camCurrent.zoom += ((camTarget.zoom + camRecoil) - camCurrent.zoom) * ease;
+        camCurrent.rotX += (camTarget.rotX - camCurrent.rotX) * ease;
+        camCurrent.rotY += (camTarget.rotY - camCurrent.rotY) * ease;
+        camCurrent.rotZ += (camTarget.rotZ - camCurrent.rotZ) * ease;
+
+        mouseTilt.x += (mouseTilt.targetX - mouseTilt.x) * 0.08;
+        mouseTilt.y += (mouseTilt.targetY - mouseTilt.y) * 0.08;
+
+        const floatX = Math.sin(now * 0.0012) * 0.65;
+        const floatY = Math.cos(now * 0.0015) * 0.65;
+
+        const finalRotX = camCurrent.rotX + mouseTilt.x + floatX;
+        const finalRotY = camCurrent.rotY + mouseTilt.y + floatY;
+
+        cameraRig.style.transform =
+            `scale(${camCurrent.zoom.toFixed(4)}) ` +
+            `rotateX(${finalRotX.toFixed(2)}deg) ` +
+            `rotateY(${finalRotY.toFixed(2)}deg) ` +
+            `rotateZ(${camCurrent.rotZ.toFixed(2)}deg) ` +
+            `translate3d(${camCurrent.x.toFixed(1)}px, ${camCurrent.y.toFixed(1)}px, 0px)`;
+
+        rafId = requestAnimationFrame(animationTick);
+    }
+
+    function startAnimationLoop() {
+        if (!rafId) rafId = requestAnimationFrame(animationTick);
+    }
+
+    function stopAnimationLoop() {
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    // --- KONTROL PEMUTAR MUSIK, TAB, & TUTUP ---
+    function updateTabButtons(trackKey) {
+        document.querySelectorAll('.track-tab').forEach((btn) => {
+            btn.classList.toggle('active', btn.id === `tab-${trackKey}`);
         });
     }
 
-    function updateCameraLoop() {
-        if (isPopupOpen) {
-            const cursor = document.querySelector('.cursor');
-            if (cursor && !isFinalZoomOut) {
-                const editorRect = editor.getBoundingClientRect();
-                const cursorRect = cursor.getBoundingClientRect();
-                const relX = (cursorRect.left - editorRect.left) / camCurrent.zoom - (editorRect.width / camCurrent.zoom) / 2;
-                const relY = (cursorRect.top - editorRect.top) / camCurrent.zoom - (editorRect.height / camCurrent.zoom) / 2;
-                camTarget.x = -relX;
-                camTarget.y = -relY;
-            }
-
-            const ease = isFinalZoomOut ? 0.045 : 0.1;
-            camCurrent.x += (camTarget.x - camCurrent.x) * ease;
-            camCurrent.y += (camTarget.y - camCurrent.y) * ease;
-            camCurrent.zoom += (camTarget.zoom - camCurrent.zoom) * ease;
-            camCurrent.rotX += (camTarget.rotX - camCurrent.rotX) * ease;
-            camCurrent.rotY += (camTarget.rotY - camCurrent.rotY) * ease;
-            camCurrent.rotZ += (camTarget.rotZ - camCurrent.rotZ) * ease;
-
-            cameraRig.style.transform = `scale(${camCurrent.zoom}) rotateX(${camCurrent.rotX}deg) rotateY(${camCurrent.rotY}deg) rotateZ(${camCurrent.rotZ}deg) translate3d(${camCurrent.x}px, ${camCurrent.y}px, 0px)`;
-        }
-        requestAnimationFrame(updateCameraLoop);
-    }
-
-    // Sinkronisasi presisi tinggi menggunakan requestAnimationFrame saat audio berputar
-    function syncAudioLoop() {
-        if (isPopupOpen && !audio.paused) {
-            const t = audio.currentTime;
-            const cues = currentSong.cues;
-            for (let i = 0; i < cues.length; i++) {
-                if (t >= cues[i].time && activeCueIndex < i) {
-                    activeCueIndex = i;
-                    playCue(cues[i]);
-                }
-            }
-        }
-        requestAnimationFrame(syncAudioLoop);
-    }
-
-    // --- KONTROL PILIH LAGU & POP-UP ---
     function pilihMusik(trackKey) {
         const song = musicCatalog[trackKey];
         if (!song) return;
 
-        musicMenu.classList.remove('open');
+        currentTrackKey = trackKey;
         currentSong = song;
-        popupSongTitle.textContent = song.title;
-        audio.src = song.audioSrc;
+        updateTabButtons(trackKey);
 
-        const popup = document.getElementById('popupAnimasi');
-        popup.style.display = 'flex';
+        musicMenu.classList.remove('open');
+        musicFab.classList.remove('active');
+
+        popup.classList.add('show');
+        document.body.classList.add('modal-open');
         isPopupOpen = true;
+
         initEditor();
+        audio.pause();
+        audio.src = song.audioSrc;
         audio.currentTime = 0;
 
-        audio.play().catch((err) => {
-            alert(
-                'File audio "' + song.audioSrc + '" gagal diputar.\n' +
-                'Pastikan file berada di folder yang sama dengan index.html.\n' +
-                'Detail: ' + err.message
-            );
-            song.cues.forEach((cue) => {
-                timeouts.push(setTimeout(() => playCue(cue), cue.time * 1000));
-            });
+        startAnimationLoop();
+
+        audio.play().catch(() => {
+            audioNotice.classList.add('visible');
+            isFallbackMode = true;
+            isFallbackPaused = false;
+            fallbackPausedElapsed = 0;
+            fallbackStartTime = performance.now();
         });
     }
 
+    function togglePlayPause() {
+        if (!isPopupOpen) return;
+        if (isFallbackMode) {
+            if (isFallbackPaused) {
+                isFallbackPaused = false;
+                fallbackStartTime = performance.now();
+            } else {
+                fallbackPausedElapsed += (performance.now() - fallbackStartTime) / 1000;
+                isFallbackPaused = true;
+            }
+        } else {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+    }
+
     function tutupPopupAnimasi() {
-        const popup = document.getElementById('popupAnimasi');
-        popup.style.display = 'none';
+        popup.classList.remove('show');
+        document.body.classList.remove('modal-open');
         isPopupOpen = false;
+        stopAnimationLoop();
         audio.pause();
         audio.currentTime = 0;
-        initEditor();
     }
 
     function tutupPopupLuar(event) {
-        if (event.target.id === 'popupAnimasi') {
+        if (event.target === popup) {
             tutupPopupAnimasi();
         }
     }
@@ -1104,13 +2116,13 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             musicMenu.classList.remove('open');
+            musicFab.classList.remove('active');
             if (isPopupOpen) tutupPopupAnimasi();
+        } else if (e.code === 'Space' && isPopupOpen) {
+            e.preventDefault();
+            togglePlayPause();
         }
     });
-
-    initEditor();
-    requestAnimationFrame(updateCameraLoop);
-    requestAnimationFrame(syncAudioLoop);
 </script>
 </body>
 </html>
